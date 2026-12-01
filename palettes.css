@@ -35,11 +35,12 @@ body.st-view-mobile header .palette-picker{flex:0 0 100%;justify-content:flex-en
 body.ui-review.st-view-mobile header{flex-wrap:wrap!important;row-gap:0!important}
 body.ui-review.st-view-mobile header.mobile-settings-open .view-toggle{flex:0 0 100%;justify-content:flex-end}
 body.st-view-mobile .palette-picker button{width:44px;height:36px}
-body.st-view-mobile #hallOfFameSection .hof-card{grid-template-columns:50px minmax(0,1fr)}
-body.st-view-mobile #hallOfFameSection .hof-body{grid-template-columns:minmax(0,1fr) auto 36px;align-items:center}
-body.st-view-mobile #hallOfFameSection .hof-title{white-space:normal;overflow-wrap:anywhere}
-body.st-view-mobile #hallOfFameSection .hof-record{grid-row:1;white-space:nowrap}
-body.st-view-mobile #hallOfFameSection .approved-hall-evidence{grid-column:3;grid-row:1;width:36px;min-width:36px;min-height:40px;margin:0!important;padding:0!important;display:grid;place-items:center}
+body.st-view-mobile #hallOfFameSection .hof-card{grid-template-columns:48px minmax(0,1fr);gap:0}
+body.st-view-mobile #hallOfFameSection .hof-image{height:100%!important;min-height:104px}
+body.st-view-mobile #hallOfFameSection .hof-body{display:grid;min-width:0;grid-template-columns:minmax(0,1fr) 32px;grid-template-rows:1fr auto;gap:2px;align-items:center}
+body.st-view-mobile #hallOfFameSection .hof-title{grid-column:1/-1;grid-row:1;white-space:normal;word-break:keep-all;overflow-wrap:break-word;line-height:1.25;font-size:11px!important}
+body.st-view-mobile #hallOfFameSection .hof-record{grid-column:1;grid-row:2;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 4px;margin:0!important}
+body.st-view-mobile #hallOfFameSection .approved-hall-evidence{grid-column:2;grid-row:2;width:32px;min-width:0;min-height:36px;margin:0!important;padding:0!important;display:grid;place-items:center}
 body.st-view-mobile #hallOfFameSection .hall-evidence-label{display:none}
 .hall-evidence-icon{display:none}
 body.st-view-mobile #hallOfFameSection .hall-evidence-icon{display:grid;place-items:center;width:16px;height:16px;border:1px solid currentColor;border-radius:50%;font:700 11px/1 sans-serif}
