@@ -22,6 +22,7 @@ for(const id of ['fresh-ice','night-session','photo-finish']){
   for(const [fg,bg] of [['ink','bg'],['ink','surface'],['muted','surface'],['muted','soft'],['on-accent','accent'],['link','bg']])assert.ok(contrast(values[fg],values[bg])>=4.5,`${id}: ${fg}/${bg} must meet 4.5:1`);
 }
 assert.match(js,/bridge\.disabled=id==='ice-trace'/);
-assert.match(js,/localStorage\.setItem\(storageKey,draft\)/);
-assert.match(js,/dialog\.returnValue!=='apply'/);
-console.log('PASS: four five-color palettes, text/control contrast, original-style isolation and explicit persistence/cancel paths');
+assert.match(js,/localStorage\.setItem\(storageKey,saved\)/);
+assert.match(js,/saved=palette\.id;apply\(saved\)/);
+assert.doesNotMatch(js,/paletteDialog/);
+console.log('PASS: four five-color palettes, contrast, original-style isolation and instant persistence');

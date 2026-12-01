@@ -15,7 +15,7 @@
   <script src="live-results.js?v=20261109split" defer></script>
   <script src="archive-usability.js?v=20261101d" defer></script>
   <script src="approved-features.js?v=20261128identity" defer></script>
-  <script src="approved-evidence.js?v=20261101" defer></script>
+  <script src="approved-evidence.js?v=20261201" defer></script>
   <script src="approved-sharing.js?v=20261101d" defer></script>
   <script src="ui-review.js?v=20261110" defer></script>
   <script>
@@ -24,7 +24,7 @@
       if(['ice-trace','fresh-ice','night-session','photo-finish'].includes(palette))document.documentElement.dataset.palette=palette;
     }catch(_e){}
   </script>
-  <script src="palettes.js?v=20261125" defer></script>
+  <script src="palettes.js?v=20261201" defer></script>
   <script src="identity-integration.js?v=20261128" defer></script>
   <link rel="stylesheet" href="approved-features.css?v=20261101nav" />
   <link rel="stylesheet" href="archive-usability.css?v=20261101" />
@@ -42,6 +42,12 @@
     {"@context":"https://schema.org","@type":"WebSite","name":"Short Track Archive","url":"https://shorttrackarchive.github.io/shorttrack/","potentialAction":{"@type":"SearchAction","target":"https://shorttrackarchive.github.io/shorttrack/?q={search_term_string}","query-input":"required name=search_term_string"}}
   </script>
   <link rel="stylesheet" href="archive-base.css?v=20261109split" />
+  <link rel="stylesheet" href="player-badges.css?v=20261109split" />
+  <link rel="stylesheet" href="archive-mobile.css?v=20261109split" />
+  <link rel="stylesheet" href="archive-brand.css?v=20261109split" />
+  <link rel="stylesheet" href="ui-review.css?v=20261110" />
+  <link rel="stylesheet" href="palettes.css?v=20261201" />
+  <style>.brand-mark{width:56px;height:48px;object-fit:contain}</style>
   <link rel="preload" as="script" href="archive-core.js?v=20261128234509" />
   <link rel="preload" as="script" href="player-badges.js?v=20261109split" />
   <link rel="preload" as="script" href="event-records.js?v=20261128identity" />
@@ -1283,7 +1289,6 @@
 <script src="archive-core.js?v=20261128234509"></script>
 
 
-<link rel="stylesheet" href="player-badges.css?v=20261109split" />
 
 
 <script src="player-badges.js?v=20261109split"></script>
@@ -1295,7 +1300,6 @@
 <script src="tier-maker.js?v=20261109split"></script>
 
 
-<link rel="stylesheet" href="archive-mobile.css?v=20261109split" />
 
 <script src="mobile-ui.js?v=20261109split"></script>
 
@@ -1305,9 +1309,6 @@
 
 <script src="archive-media.js?v=20261109split"></script>
 
-<link rel="stylesheet" href="archive-brand.css?v=20261109split" />
-<link rel="stylesheet" href="ui-review.css?v=20261110" />
-<link rel="stylesheet" href="palettes.css?v=20261125" />
 
 </body>
 </html>

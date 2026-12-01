@@ -52,7 +52,10 @@ function approvedRenderHallEvidence(){
     }
     let button=card.querySelector('.approved-hall-evidence');
     if(!button){button=document.createElement('button');button.type='button';button.className='sort-btn approved-hall-evidence';button.addEventListener('click',()=>approvedOpenHallEvidence(index));card.querySelector('.hof-body').append(button);}
-    button.textContent=stLang('근거와 집계 조건','Evidence and counting rules');
+    const label=stLang('근거와 집계 조건','Evidence and counting rules');
+    button.setAttribute('aria-label',label);
+    button.innerHTML='<span class="hall-evidence-label"></span><span class="hall-evidence-icon" aria-hidden="true">i</span>';
+    button.firstElementChild.textContent=label;
   });
 }
 function approvedOpenHallEvidence(index){
