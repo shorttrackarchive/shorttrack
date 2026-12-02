@@ -1729,10 +1729,10 @@ let currentLang = 'ko';
         ? `<th colspan="4" class="group-head">${tr('worldsOverallGroup')}</th>`
         : '';
       const worldsOverallSubHead = skaterRankingOptions.separateWorldsOverall
-        ? `<th class="medal-num sort-th" onclick="setSkaterSort('worlds_overall_gold')">${tr('gold')}${sortArrow('worlds_overall_gold')}</th>
-            <th class="medal-num sort-th" onclick="setSkaterSort('worlds_overall_silver')">${tr('silver')}${sortArrow('worlds_overall_silver')}</th>
-            <th class="medal-num sort-th" onclick="setSkaterSort('worlds_overall_bronze')">${tr('bronze')}${sortArrow('worlds_overall_bronze')}</th>
-            <th class="medal-num sort-th" onclick="setSkaterSort('worlds_overall_total')">${tr('total')}${sortArrow('worlds_overall_total')}</th>`
+        ? `<th class="medal-num sort-th" onclick="setSkaterSort('worlds_overall_gold')">${rankingMedalHeading('gold')}${sortArrow('worlds_overall_gold')}</th>
+            <th class="medal-num sort-th" onclick="setSkaterSort('worlds_overall_silver')">${rankingMedalHeading('silver')}${sortArrow('worlds_overall_silver')}</th>
+            <th class="medal-num sort-th" onclick="setSkaterSort('worlds_overall_bronze')">${rankingMedalHeading('bronze')}${sortArrow('worlds_overall_bronze')}</th>
+            <th class="medal-num sort-th" onclick="setSkaterSort('worlds_overall_total')">${rankingMedalHeading('total')}${sortArrow('worlds_overall_total')}</th>`
         : '';
       const worldsOverallCells = row => skaterRankingOptions.separateWorldsOverall
         ? `<td class="medal-num">${row.worldsOverall.gold}</td><td class="medal-num">${row.worldsOverall.silver}</td><td class="medal-num">${row.worldsOverall.bronze}</td><td class="medal-num rank-total">${medalTotal(row.worldsOverall)}</td>`
@@ -1756,27 +1756,27 @@ let currentLang = 'ko';
             ${scoreHead}
           </tr>
           <tr>
-            <th class="medal-num sort-th" onclick="setSkaterSort('olympic_gold')">${tr('gold')}${sortArrow('olympic_gold')}</th>
-            <th class="medal-num sort-th" onclick="setSkaterSort('olympic_silver')">${tr('silver')}${sortArrow('olympic_silver')}</th>
-            <th class="medal-num sort-th" onclick="setSkaterSort('olympic_bronze')">${tr('bronze')}${sortArrow('olympic_bronze')}</th>
-            <th class="medal-num sort-th" onclick="setSkaterSort('olympic_total')">${tr('total')}${sortArrow('olympic_total')}</th>
+            <th class="medal-num sort-th" onclick="setSkaterSort('olympic_gold')">${rankingMedalHeading('gold')}${sortArrow('olympic_gold')}</th>
+            <th class="medal-num sort-th" onclick="setSkaterSort('olympic_silver')">${rankingMedalHeading('silver')}${sortArrow('olympic_silver')}</th>
+            <th class="medal-num sort-th" onclick="setSkaterSort('olympic_bronze')">${rankingMedalHeading('bronze')}${sortArrow('olympic_bronze')}</th>
+            <th class="medal-num sort-th" onclick="setSkaterSort('olympic_total')">${rankingMedalHeading('total')}${sortArrow('olympic_total')}</th>
 
-            <th class="medal-num sort-th" onclick="setSkaterSort('worlds_gold')">${tr('gold')}${sortArrow('worlds_gold')}</th>
-            <th class="medal-num sort-th" onclick="setSkaterSort('worlds_silver')">${tr('silver')}${sortArrow('worlds_silver')}</th>
-            <th class="medal-num sort-th" onclick="setSkaterSort('worlds_bronze')">${tr('bronze')}${sortArrow('worlds_bronze')}</th>
-            <th class="medal-num sort-th" onclick="setSkaterSort('worlds_total')">${tr('total')}${sortArrow('worlds_total')}</th>
+            <th class="medal-num sort-th" onclick="setSkaterSort('worlds_gold')">${rankingMedalHeading('gold')}${sortArrow('worlds_gold')}</th>
+            <th class="medal-num sort-th" onclick="setSkaterSort('worlds_silver')">${rankingMedalHeading('silver')}${sortArrow('worlds_silver')}</th>
+            <th class="medal-num sort-th" onclick="setSkaterSort('worlds_bronze')">${rankingMedalHeading('bronze')}${sortArrow('worlds_bronze')}</th>
+            <th class="medal-num sort-th" onclick="setSkaterSort('worlds_total')">${rankingMedalHeading('total')}${sortArrow('worlds_total')}</th>
 
             ${worldsOverallSubHead}
 
-            <th class="medal-num sort-th" onclick="setSkaterSort('worldcup_gold')">${tr('gold')}${sortArrow('worldcup_gold')}</th>
-            <th class="medal-num sort-th" onclick="setSkaterSort('worldcup_silver')">${tr('silver')}${sortArrow('worldcup_silver')}</th>
-            <th class="medal-num sort-th" onclick="setSkaterSort('worldcup_bronze')">${tr('bronze')}${sortArrow('worldcup_bronze')}</th>
-            <th class="medal-num sort-th" onclick="setSkaterSort('worldcup_total')">${tr('total')}${sortArrow('worldcup_total')}</th>
+            <th class="medal-num sort-th" onclick="setSkaterSort('worldcup_gold')">${rankingMedalHeading('gold')}${sortArrow('worldcup_gold')}</th>
+            <th class="medal-num sort-th" onclick="setSkaterSort('worldcup_silver')">${rankingMedalHeading('silver')}${sortArrow('worldcup_silver')}</th>
+            <th class="medal-num sort-th" onclick="setSkaterSort('worldcup_bronze')">${rankingMedalHeading('bronze')}${sortArrow('worldcup_bronze')}</th>
+            <th class="medal-num sort-th" onclick="setSkaterSort('worldcup_total')">${rankingMedalHeading('total')}${sortArrow('worldcup_total')}</th>
 
-            <th class="medal-num sort-th" onclick="setSkaterSort('total_gold')">${tr('gold')}${sortArrow('total_gold')}</th>
-            <th class="medal-num sort-th" onclick="setSkaterSort('total_silver')">${tr('silver')}${sortArrow('total_silver')}</th>
-            <th class="medal-num sort-th" onclick="setSkaterSort('total_bronze')">${tr('bronze')}${sortArrow('total_bronze')}</th>
-            <th class="medal-num sort-th" onclick="setSkaterSort('total_count')">${tr('total')}${sortArrow('total_count')}</th>
+            <th class="medal-num sort-th" onclick="setSkaterSort('total_gold')">${rankingMedalHeading('gold')}${sortArrow('total_gold')}</th>
+            <th class="medal-num sort-th" onclick="setSkaterSort('total_silver')">${rankingMedalHeading('silver')}${sortArrow('total_silver')}</th>
+            <th class="medal-num sort-th" onclick="setSkaterSort('total_bronze')">${rankingMedalHeading('bronze')}${sortArrow('total_bronze')}</th>
+            <th class="medal-num sort-th" onclick="setSkaterSort('total_count')">${rankingMedalHeading('total')}${sortArrow('total_count')}</th>
           </tr>
         </thead>
         <tbody>${rows.map((row,i)=>`<tr>
@@ -2219,25 +2219,25 @@ let currentLang = 'ko';
             <th rowspan="2" class="score-col sort-th" onclick="setEventSort('score')">${tr('score')}${eventSortArrow('score')}</th>
           </tr>
           <tr>
-            <th class="medal-num sort-th" onclick="setEventSort('olympic_gold')">${tr('gold')}${eventSortArrow('olympic_gold')}</th>
-            <th class="medal-num sort-th" onclick="setEventSort('olympic_silver')">${tr('silver')}${eventSortArrow('olympic_silver')}</th>
-            <th class="medal-num sort-th" onclick="setEventSort('olympic_bronze')">${tr('bronze')}${eventSortArrow('olympic_bronze')}</th>
-            <th class="medal-num sort-th" onclick="setEventSort('olympic_total')">${tr('total')}${eventSortArrow('olympic_total')}</th>
+            <th class="medal-num sort-th" onclick="setEventSort('olympic_gold')">${rankingMedalHeading('gold')}${eventSortArrow('olympic_gold')}</th>
+            <th class="medal-num sort-th" onclick="setEventSort('olympic_silver')">${rankingMedalHeading('silver')}${eventSortArrow('olympic_silver')}</th>
+            <th class="medal-num sort-th" onclick="setEventSort('olympic_bronze')">${rankingMedalHeading('bronze')}${eventSortArrow('olympic_bronze')}</th>
+            <th class="medal-num sort-th" onclick="setEventSort('olympic_total')">${rankingMedalHeading('total')}${eventSortArrow('olympic_total')}</th>
 
-            <th class="medal-num sort-th" onclick="setEventSort('worlds_gold')">${tr('gold')}${eventSortArrow('worlds_gold')}</th>
-            <th class="medal-num sort-th" onclick="setEventSort('worlds_silver')">${tr('silver')}${eventSortArrow('worlds_silver')}</th>
-            <th class="medal-num sort-th" onclick="setEventSort('worlds_bronze')">${tr('bronze')}${eventSortArrow('worlds_bronze')}</th>
-            <th class="medal-num sort-th" onclick="setEventSort('worlds_total')">${tr('total')}${eventSortArrow('worlds_total')}</th>
+            <th class="medal-num sort-th" onclick="setEventSort('worlds_gold')">${rankingMedalHeading('gold')}${eventSortArrow('worlds_gold')}</th>
+            <th class="medal-num sort-th" onclick="setEventSort('worlds_silver')">${rankingMedalHeading('silver')}${eventSortArrow('worlds_silver')}</th>
+            <th class="medal-num sort-th" onclick="setEventSort('worlds_bronze')">${rankingMedalHeading('bronze')}${eventSortArrow('worlds_bronze')}</th>
+            <th class="medal-num sort-th" onclick="setEventSort('worlds_total')">${rankingMedalHeading('total')}${eventSortArrow('worlds_total')}</th>
 
-            <th class="medal-num sort-th" onclick="setEventSort('worldcup_gold')">${tr('gold')}${eventSortArrow('worldcup_gold')}</th>
-            <th class="medal-num sort-th" onclick="setEventSort('worldcup_silver')">${tr('silver')}${eventSortArrow('worldcup_silver')}</th>
-            <th class="medal-num sort-th" onclick="setEventSort('worldcup_bronze')">${tr('bronze')}${eventSortArrow('worldcup_bronze')}</th>
-            <th class="medal-num sort-th" onclick="setEventSort('worldcup_total')">${tr('total')}${eventSortArrow('worldcup_total')}</th>
+            <th class="medal-num sort-th" onclick="setEventSort('worldcup_gold')">${rankingMedalHeading('gold')}${eventSortArrow('worldcup_gold')}</th>
+            <th class="medal-num sort-th" onclick="setEventSort('worldcup_silver')">${rankingMedalHeading('silver')}${eventSortArrow('worldcup_silver')}</th>
+            <th class="medal-num sort-th" onclick="setEventSort('worldcup_bronze')">${rankingMedalHeading('bronze')}${eventSortArrow('worldcup_bronze')}</th>
+            <th class="medal-num sort-th" onclick="setEventSort('worldcup_total')">${rankingMedalHeading('total')}${eventSortArrow('worldcup_total')}</th>
 
-            <th class="medal-num sort-th" onclick="setEventSort('total_gold')">${tr('gold')}${eventSortArrow('total_gold')}</th>
-            <th class="medal-num sort-th" onclick="setEventSort('total_silver')">${tr('silver')}${eventSortArrow('total_silver')}</th>
-            <th class="medal-num sort-th" onclick="setEventSort('total_bronze')">${tr('bronze')}${eventSortArrow('total_bronze')}</th>
-            <th class="medal-num sort-th" onclick="setEventSort('total_count')">${tr('total')}${eventSortArrow('total_count')}</th>
+            <th class="medal-num sort-th" onclick="setEventSort('total_gold')">${rankingMedalHeading('gold')}${eventSortArrow('total_gold')}</th>
+            <th class="medal-num sort-th" onclick="setEventSort('total_silver')">${rankingMedalHeading('silver')}${eventSortArrow('total_silver')}</th>
+            <th class="medal-num sort-th" onclick="setEventSort('total_bronze')">${rankingMedalHeading('bronze')}${eventSortArrow('total_bronze')}</th>
+            <th class="medal-num sort-th" onclick="setEventSort('total_count')">${rankingMedalHeading('total')}${eventSortArrow('total_count')}</th>
           </tr>
         </thead>
         <tbody>${rows.map((row,i)=>`<tr>
@@ -2959,6 +2959,11 @@ let currentLang = 'ko';
     function competitionTypeOrder(type){return type==='Olympic Games'?1:type==='World Championships'?2:type==='World Cup'?3:type==='World Tour'?4:9;}
     function eventOrder(eventName){const order={'500m':1,'1000m':2,'1500m':3,'3000m':4,'3000m Relay':5,'5000m Relay':6,'Mixed Relay':7,'Mixed 2000m Relay':7,'Overall':8};return order[eventName]||99;}
     function roundOrder(roundName){const order={'Preliminaries':1,'Preliminary':1,'Heats':2,'Heat':2,'Quarterfinal':3,'Quarterfinals':3,'Semifinal':4,'Semifinals':4,'Final B':5,'Final A':6};return order[roundName]||99;}
+    function rankingMedalHeading(key){
+      const label=tr(key);
+      if(currentLang!=='en')return label;
+      return `<span class="ranking-medal-full">${label}</span><abbr class="ranking-medal-short" title="${label}" aria-label="${label}">${label[0]}</abbr>`;
+    }
     function medalKorean(medal){return medal==='Gold'?tr('gold'):medal==='Silver'?tr('silver'):medal==='Bronze'?tr('bronze'):medal||'';}
     function genderKorean(gender){return gender==='Men'?tr('men'):gender==='Women'?tr('women'):gender==='Mixed'?tr('mixed'):escapeHtml(gender||'');}
 

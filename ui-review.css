@@ -3,6 +3,13 @@
 .review-switch a{padding:6px 14px;color:#20253d;text-decoration:none;border-radius:3px}
 .review-switch a[aria-current]{background:#20253d;color:#fff}
 /* English medal labels must not set the desktop rankings' minimum width. */
+.ranking-medal-short{display:none}
+html[lang="en"] body.st-view-desktop :is(#skaterRankingSection,#eventRankingSection) .desktop-data-table{container-type:inline-size}
+html[lang="en"] body.st-view-desktop .ranking-medal-full{white-space:nowrap}
+@container (max-width:1099px){
+  html[lang="en"] body.st-view-desktop .ranking-medal-full{display:none}
+  html[lang="en"] body.st-view-desktop .ranking-medal-short{display:inline;text-decoration:none}
+}
 html[lang="en"] body.st-view-desktop :is(#skaterRankingSection,#eventRankingSection) .medal-detail-table{width:100%;min-width:0;table-layout:fixed}
 html[lang="en"] body.st-view-desktop :is(#skaterRankingSection,#eventRankingSection) .medal-detail-table :is(th,td){padding-inline:3px;white-space:normal;word-break:normal;overflow-wrap:anywhere}
 html[lang="en"] body.st-view-desktop :is(#skaterRankingSection,#eventRankingSection) .medal-detail-table th{font-size:11px}
