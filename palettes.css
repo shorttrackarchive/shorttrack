@@ -27,6 +27,8 @@ html[data-palette]:not([data-palette=ice-trace]),html[data-palette]:not([data-pa
   background-color:var(--palette-bg);color:var(--palette-ink);
 }
 .palette-picker{display:flex;gap:2px;align-items:center;grid-column:4;grid-row:1;justify-self:end}
+html[data-palette]:not([data-palette=ice-trace]) body.st-view-desktop .top-explorer-nav{gap:8px}
+html[data-palette]:not([data-palette=ice-trace]) body.st-view-desktop .top-explorer-nav a{padding-inline:9px;border-radius:4px}
 .palette-picker button{width:32px;height:32px;display:grid;place-items:center;padding:0;border:1px solid transparent;border-radius:4px;background:transparent;cursor:pointer}
 .palette-picker button[aria-pressed=true]{border-color:var(--palette-ink)}
 .palette-picker span{width:16px;height:16px;border-radius:50%;border:1px solid #0003}

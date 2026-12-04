@@ -54,8 +54,8 @@ console.log('PASS: cold-start record/lap filters prepare options without showing
 const core=fs.readFileSync('archive-core.js','utf8');
 const relayContext=vm.createContext({eventRankingEvent:'500',eventRankingGender:'all',isRelayEvent:event=>/relay|계주/i.test(event)});
 vm.runInContext(core.slice(core.indexOf('function isEventRankingRelay'),core.indexOf('function updateEventGenderTabs')),relayContext);
-const relayFixtures=[{event:'3000m Relay',gender:'Women'},{event:'5000m Relay',gender:'Men'},{event:'Mixed 2000m Relay',gender:'Mixed'},{event:'1500m',gender:'Women'}];
-for(const [mode,indices] of Object.entries({allRelays:[0,1,2],womenRelay:[0],menRelay:[1],mixedRelay:[2],womenMixedRelay:[0,2],menMixedRelay:[1,2]})){
+const relayFixtures=[{event:'3000m Relay',gender:'Women'},{event:'5000m Relay',gender:'Men'},{event:'Mixed 2000m Relay',gender:'Mixed'},{event:'1500m',gender:'Women'},{event:'3000m Relay',gender:'Men'}];
+for(const [mode,indices] of Object.entries({allRelays:[0,1,2,4],womenRelay:[0],menRelay:[1,4],mixedRelay:[2],womenMixedRelay:[0,2],menMixedRelay:[1,2,4]})){
   relayContext.eventRankingEvent=mode;
   assert.equal(vm.runInContext('isEventRankingRelay()',relayContext),true);
   const match=vm.runInContext('eventRankingMatch',relayContext);

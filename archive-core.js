@@ -374,8 +374,8 @@ let currentLang = 'ko';
     let eventSortDir = 'desc';
     let skaterRankingMode = 'individual';
     let eventRelayGroup='country';
-    const relayCoverageKo='기존 올림픽 자료와 2014–15~2026–27 세계선수권·월드컵·월드투어의 수록 계주 자료를 포함합니다. 선수별 집계는 출전 명단 기준입니다.';
-    const relayCoverageEn='Includes existing Olympic data and recorded 2014–15 to 2026–27 Worlds, World Cup and World Tour relays. Skater totals are roster-based.';
+    const relayCoverageKo='수록된 올림픽·세계선수권·월드컵·월드투어 계주 자료를 포함합니다. 선수별 집계는 수록 명단 기준입니다.';
+    const relayCoverageEn='Includes recorded Olympic, Worlds, World Cup and World Tour relays. Skater totals are roster-based.';
     Object.assign(I18N.ko,{relayBySkater:'선수별',relayByCountry:'국가별',womenMixedRelay:'여자+혼성 계주',menMixedRelay:'남자+혼성 계주',helpRelayText:relayCoverageKo,reliabilityRelayText:relayCoverageKo,relayCountryNote:relayCoverageKo});
     Object.assign(I18N.en,{relayBySkater:'By skater',relayByCountry:'By country',womenMixedRelay:'Women + mixed relays',menMixedRelay:'Men + mixed relays',helpRelayText:relayCoverageEn,reliabilityRelayText:relayCoverageEn,relayCountryNote:relayCoverageEn});
     function eventRelayByCountry(){return isEventRankingRelay()&&eventRelayGroup==='country';}
@@ -1441,7 +1441,7 @@ let currentLang = 'ko';
       }
 
       if(selected==='menRelay'||selected==='menMixedRelay'){
-        return gender==='Men' && (event==='5000m relay' || event==='men relay');
+        return gender==='Men' && /^(?:3000\s*m|5000\s*m|men) relay$/.test(event);
       }
 
       if(eventRankingGender==='men' && gender!=='Men') return false;
