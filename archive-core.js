@@ -372,8 +372,19 @@ let currentLang = 'ko';
     let eventRankingOptions = { includeOlympicDemo: false };
     let eventSortKey = 'score';
     let eventSortDir = 'desc';
-    let relayIncludeNoticeShown = false;
     let skaterRankingMode = 'individual';
+    let eventRelayGroup='country';
+    const relayCoverageKo='기존 올림픽 자료와 2014–15~2026–27 세계선수권·월드컵·월드투어의 수록 계주 자료를 포함합니다. 선수별 집계는 출전 명단 기준입니다.';
+    const relayCoverageEn='Includes existing Olympic data and recorded 2014–15 to 2026–27 Worlds, World Cup and World Tour relays. Skater totals are roster-based.';
+    Object.assign(I18N.ko,{relayBySkater:'선수별',relayByCountry:'국가별',womenMixedRelay:'여자+혼성 계주',menMixedRelay:'남자+혼성 계주',helpRelayText:relayCoverageKo,reliabilityRelayText:relayCoverageKo,relayCountryNote:relayCoverageKo});
+    Object.assign(I18N.en,{relayBySkater:'By skater',relayByCountry:'By country',womenMixedRelay:'Women + mixed relays',menMixedRelay:'Men + mixed relays',helpRelayText:relayCoverageEn,reliabilityRelayText:relayCoverageEn,relayCountryNote:relayCoverageEn});
+    function eventRelayByCountry(){return isEventRankingRelay()&&eventRelayGroup==='country';}
+    function relayRosterNote(){return stLang('선수별 계주 집계는 수록된 메달 팀 출전 명단 기준이며, 공식 개인 메달 수여를 뜻하지 않습니다.','Skater relay totals count recorded roster appearances for medal-winning teams, not verified individual awards.');}
+    function updateRelayGroups(){
+      const group=document.getElementById('eventRelayGroup');if(!group)return;
+      group.hidden=!isEventRankingRelay();
+      group.querySelectorAll('button').forEach(btn=>{const active=btn.dataset.relayGroup===eventRelayGroup;btn.classList.toggle('active',active);btn.setAttribute('aria-pressed',String(active));});
+    }
     let skaterSortKey = 'default';
     let skaterSortDir = 'desc';
     let skaterCustomScoreEnabled = true;
@@ -566,12 +577,12 @@ let currentLang = 'ko';
         if(typeof window.archiveRefreshTierSource === 'function') window.archiveRefreshTierSource();
       }));
 
+      document.querySelectorAll('[data-relay-group]').forEach(btn=>btn.addEventListener('click',()=>{
+        eventRelayGroup=btn.dataset.relayGroup;resetEventRankingVisibleCount();renderEventRanking(getFilteredEventRankingMedals());
+        updateRelayGroups();
+      }));
       document.querySelectorAll('.skater-mode-tab').forEach(btn=>btn.addEventListener('click',()=>{
         const nextMode = btn.dataset.mode;
-        if(nextMode === 'all' && skaterRankingMode !== 'all' && !relayIncludeNoticeShown){
-          alert(tr('relayNotice'));
-          relayIncludeNoticeShown = true;
-        }
         document.querySelectorAll('.skater-mode-tab').forEach(b=>b.classList.remove('active'));
         btn.classList.add('active');
         skaterRankingMode = nextMode;
@@ -1378,7 +1389,7 @@ let currentLang = 'ko';
 
     function getFilteredEventRankingMedals(){
       const q=archiveCommittedSearch.toLowerCase();
-      const source = isEventRankingRelay() ? medals : skaterMedals;
+      const source = eventRelayByCountry() ? medals : skaterMedals;
       return source
         .filter(row=>rowMatchesEventRankingBaseFilters(row,q))
         .filter(row=>shouldIncludeEventRankingRow(row))
@@ -1386,7 +1397,7 @@ let currentLang = 'ko';
     }
 
     function isEventRankingRelay(){
-      return ['womenRelay','menRelay','mixedRelay'].includes(eventRankingEvent);
+      return ['womenRelay','menRelay','mixedRelay','womenMixedRelay','menMixedRelay'].includes(eventRankingEvent);
     }
 
     
@@ -1412,15 +1423,15 @@ let currentLang = 'ko';
       const gender=String(row.gender||'').trim();
       const selected=eventRankingEvent;
 
-      if(selected==='mixedRelay'){
-        return event.includes('mixed') && event.includes('relay');
+      if(['mixedRelay','womenMixedRelay','menMixedRelay'].includes(selected) && event.includes('mixed') && event.includes('relay')){
+        return true;
       }
 
-      if(selected==='womenRelay'){
+      if(selected==='womenRelay'||selected==='womenMixedRelay'){
         return gender==='Women' && (event==='3000m relay' || event==='women relay');
       }
 
-      if(selected==='menRelay'){
+      if(selected==='menRelay'||selected==='menMixedRelay'){
         return gender==='Men' && (event==='5000m relay' || event==='men relay');
       }
 
@@ -1434,6 +1445,7 @@ let currentLang = 'ko';
     }
 
     function updateEventGenderTabs(){
+      updateRelayGroups();
       const relaySelected = isEventRankingRelay();
       const tabs=[...document.querySelectorAll('.event-rank-gender-tab')];
       tabs.forEach(btn=>btn.disabled = relaySelected && btn.dataset.eventRankGender !== 'all');
@@ -1450,13 +1462,15 @@ let currentLang = 'ko';
         '1500':'1500m',
         'womenRelay':tr('womenRelay'),
         'menRelay':tr('menRelay'),
-        'mixedRelay':tr('mixedRelay')
+        'mixedRelay':tr('mixedRelay'),
+        'womenMixedRelay':tr('womenMixedRelay'),
+        'menMixedRelay':tr('menMixedRelay')
       };
       return map[eventRankingEvent] || '500m';
     }
 
     function eventGenderLabel(){
-      if(['mixedRelay','womenRelay','menRelay'].includes(eventRankingEvent)) return tr('all');
+      if(isEventRankingRelay()) return tr('all');
       if(eventRankingGender==='men') return tr('men');
       if(eventRankingGender==='women') return tr('women');
       return tr('all');
@@ -1741,6 +1755,7 @@ let currentLang = 'ko';
       const rankingOptionSummary = getSkaterRankingOptionSummary();
 
       wrap.innerHTML=`<div class="subnote">${tr('top50Only')} ${rankingOptionSummary}</div>
+      ${skaterRankingMode==='all'?`<p>${relayRosterNote()}</p>`:''}
       ${mobileCards}
       <div class="desktop-data-table table-scroll"><table class="medal-detail-table">
         <thead>
@@ -2154,15 +2169,15 @@ let currentLang = 'ko';
       if(!data.length){wrap.innerHTML=`<div class="empty">${tr('empty')}</div>`;return;}
 
       const weights=readEventScoreWeights();
-      const allRows=(isEventRankingRelay() ? buildCountryAggregatesForEventRanking(data) : buildSkaterAggregates(data))
+      const allRows=(eventRelayByCountry() ? buildCountryAggregatesForEventRanking(data) : buildSkaterAggregates(data))
         .map(row=>({...row,customScore:totalCustomScore(row,weights)}))
         .sort(eventSortCompare);
       const totalRows = allRows.length;
       const rows = allRows.slice(0, eventRankingVisibleCount);
 
-      const labelName = isEventRankingRelay() ? tr('countryLabel') : tr('skaterLabel');
-      const titleName = isEventRankingRelay() ? tr('countryLabel') : tr('skaterLabel');
-      const relayMode = isEventRankingRelay();
+      const labelName = eventRelayByCountry() ? tr('countryLabel') : tr('skaterLabel');
+      const titleName = labelName;
+      const relayMode = eventRelayByCountry();
       const eventLimitNote = relayMode ? (currentLang === 'en' ? 'Showing 20 countries by default' : '기본 20국씩 표시됩니다') : tr('top50');
       const scoreUnit = currentLang === 'en' ? 'pts' : '점';
       const bucketSummary = (bucket) => `${tr('gold')} ${bucket.gold} · ${tr('silver')} ${bucket.silver} · ${tr('bronze')} ${bucket.bronze} · ${tr('total')} ${medalTotal(bucket)}`;
@@ -2205,7 +2220,7 @@ let currentLang = 'ko';
         </article>`;
       }).join('')}</div>`;
 
-      wrap.innerHTML=`<div class="subnote">${tr('currentEvent')}: ${eventRankingLabel()} · ${tr('genderLabel')}: ${eventGenderLabel()} · ${titleName} · ${eventLimitNote}. ${tr('relayCountryNote')}</div>
+      wrap.innerHTML=`<div class="subnote">${tr('currentEvent')}: ${eventRankingLabel()} · ${tr('genderLabel')}: ${eventGenderLabel()} · ${titleName} · ${eventLimitNote}. ${isEventRankingRelay()&&!relayMode?relayRosterNote():''}</div>
       ${mobileCards}
       <div class="desktop-data-table table-scroll"><table class="medal-detail-table">
         <thead>
@@ -2242,7 +2257,7 @@ let currentLang = 'ko';
         </thead>
         <tbody>${rows.map((row,i)=>`<tr>
           <td class="rank-col">${i+1}</td>
-          <td class="name-col">${isEventRankingRelay()?`<strong>${escapeHtml(row.name)}</strong>`:`<span class="link" onclick="openPlayerPanel('${escapeJs(row.name)}')">${escapeHtml(row.name)}</span>`}</td>
+          <td class="name-col">${relayMode?`<strong>${escapeHtml(row.name)}</strong>`:`<span class="link" onclick="openPlayerPanel('${escapeJs(row.name)}')">${escapeHtml(row.name)}</span>`}</td>
           <td class="medal-num">${row.olympic.gold}</td><td class="medal-num">${row.olympic.silver}</td><td class="medal-num">${row.olympic.bronze}</td><td class="medal-num rank-total">${medalTotal(row.olympic)}</td>
           <td class="medal-num">${row.worlds.gold}</td><td class="medal-num">${row.worlds.silver}</td><td class="medal-num">${row.worlds.bronze}</td><td class="medal-num rank-total">${medalTotal(row.worlds)}</td>
           <td class="medal-num">${row.worldcup.gold}</td><td class="medal-num">${row.worldcup.silver}</td><td class="medal-num">${row.worldcup.bronze}</td><td class="medal-num rank-total">${medalTotal(row.worldcup)}</td>
@@ -2254,8 +2269,11 @@ let currentLang = 'ko';
 
     function buildCountryAggregatesForEventRanking(data){
       const map=new Map();
+      const seen=new Set();
       data.forEach(row=>{
         const key=row.country;if(!key)return;
+        const teamKey=JSON.stringify([row.season,row.competition_name,row.gender,normalizedEventText(row.event).replace(/^mixed 2000m relay$/,'mixed relay'),key,row.medal]);
+        if(seen.has(teamKey))return;seen.add(teamKey);
         if(!map.has(key)) map.set(key,createSkaterAgg(key,key));
         const item=map.get(key);
         const bucket=competitionBucket(row.competition_type);

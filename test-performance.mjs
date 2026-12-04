@@ -50,3 +50,15 @@ await vm.runInContext('archiveCommitSnapshot({data_version:"test",lap_rankings:[
 assert.equal(lapPrepared,1,'Cold-start lap filters must be populated before Load');
 assert.equal(lapRendered,false,'Cold-start lap preparation must not render results');
 console.log('PASS: cold-start record/lap filters prepare options without showing results; loaded results refresh');
+
+const core=fs.readFileSync('archive-core.js','utf8');
+const relayContext=vm.createContext({eventRankingEvent:'500',eventRankingGender:'all'});
+vm.runInContext(core.slice(core.indexOf('function isEventRankingRelay'),core.indexOf('function updateEventGenderTabs')),relayContext);
+const relayFixtures=[{event:'3000m Relay',gender:'Women'},{event:'5000m Relay',gender:'Men'},{event:'Mixed 2000m Relay',gender:'Mixed'},{event:'1500m',gender:'Women'}];
+for(const [mode,indices] of Object.entries({womenRelay:[0],menRelay:[1],mixedRelay:[2],womenMixedRelay:[0,2],menMixedRelay:[1,2]})){
+  relayContext.eventRankingEvent=mode;
+  assert.equal(vm.runInContext('isEventRankingRelay()',relayContext),true);
+  const match=vm.runInContext('eventRankingMatch',relayContext);
+  assert.deepEqual(relayFixtures.map((row,i)=>match(row)?i:-1).filter(i=>i>=0),indices);
+}
+console.log('PASS: all five relay filters match only the intended disciplines');

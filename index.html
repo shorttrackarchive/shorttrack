@@ -16,7 +16,7 @@
   <script src="archive-usability.js?v=20261101d" defer></script>
   <script src="approved-features.js?v=20261128identity" defer></script>
   <script src="approved-evidence.js?v=20261201" defer></script>
-  <script src="approved-sharing.js?v=20261101d" defer></script>
+  <script src="approved-sharing.js?v=20261204relay" defer></script>
   <script src="ui-review.js?v=20261110" defer></script>
   <script>
     try{
@@ -48,7 +48,7 @@
   <link rel="stylesheet" href="ui-review.css?v=20261202medals" />
   <link rel="stylesheet" href="palettes.css?v=20261201hof" />
   <style>.brand-mark{width:56px;height:48px;object-fit:contain}</style>
-  <link rel="preload" as="script" href="archive-core.js?v=20261202medals" />
+  <link rel="preload" as="script" href="archive-core.js?v=20261204relay" />
   <link rel="preload" as="script" href="player-badges.js?v=20261109split" />
   <link rel="preload" as="script" href="event-records.js?v=20261128identity" />
   <link rel="preload" as="script" href="tier-maker.js?v=20261109split" />
@@ -512,6 +512,12 @@
         <button type="button" class="tab event-ranking-tab" data-event-rank="womenRelay" data-i18n="womenRelay">여자계주</button>
         <button type="button" class="tab event-ranking-tab" data-event-rank="menRelay" data-i18n="menRelay">남자계주</button>
         <button type="button" class="tab event-ranking-tab" data-event-rank="mixedRelay" data-i18n="mixedRelay">혼성계주</button>
+        <button type="button" class="tab event-ranking-tab" data-event-rank="womenMixedRelay" data-i18n="womenMixedRelay">여자+혼성 계주</button>
+        <button type="button" class="tab event-ranking-tab" data-event-rank="menMixedRelay" data-i18n="menMixedRelay">남자+혼성 계주</button>
+        <span id="eventRelayGroup" hidden>
+          <button type="button" class="tab active" data-relay-group="country" data-i18n="relayByCountry" aria-pressed="true">국가별</button>
+          <button type="button" class="tab" data-relay-group="skater" data-i18n="relayBySkater" aria-pressed="false">선수별</button>
+        </span>
       </div>
       <div class="era-controls" aria-label="종목별 선수 순위 시즌 선택">
         <span class="ranking-filter-label" data-i18n="season">시즌</span>
@@ -1286,7 +1292,7 @@
 
   </main>
 
-<script src="archive-core.js?v=20261202medals"></script>
+<script src="archive-core.js?v=20261204relay"></script>
 
 
 

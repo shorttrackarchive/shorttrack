@@ -10,7 +10,7 @@ function approvedReadInputWeights(selector){
 function approvedShareState(){
   const ui={};APPROVED_SHARE_IDS.forEach(id=>{const el=document.getElementById(id);if(el)ui[id]=el.type==='checkbox'?el.checked:el.value;});
   ui.searchInput=archiveCommittedSearch;ui.athleteDirectorySearch=window.archiveAthleteSearchQuery?.()||'';
-  return {v:1,lang:currentLang,ui,model:{currentMedalFilter,countryRankingGroup,eventRankingEvent,eventRankingGender,compareGender,skaterRankingMode,skaterRankingGender,
+  return {v:1,lang:currentLang,ui,model:{currentMedalFilter,countryRankingGroup,eventRankingEvent,eventRankingGender,compareGender,skaterRankingMode,skaterRankingGender,eventRelayGroup,
     skaterSortKey,skaterSortDir,eventSortKey,eventSortDir,skaterCustomScoreEnabled,skaterRankingOptions:{...skaterRankingOptions},eventRankingOptions:{...eventRankingOptions},compareOptions:{...compareOptions},seasonFilterModes:{...seasonFilterModes},currentLapContext},
     weights:{ranking:{...getAppliedSkaterScoreWeights()},comparison:approvedReadInputWeights('.compare-score-input'),event:approvedReadInputWeights('.event-score-input')}};
 }
@@ -56,6 +56,7 @@ async function approvedRestoreShareState(){
     const m=state.model||{};
     skaterRankingGender=approvedEnum(m.skaterRankingGender,['all','men','women'],skaterRankingGender);
     skaterRankingMode=approvedEnum(m.skaterRankingMode,['individual','all'],skaterRankingMode);
+    eventRelayGroup=approvedEnum(m.eventRelayGroup,['skater','country'],eventRelayGroup);
     countryRankingGroup=approvedEnum(m.countryRankingGroup,['all','olympics','worlds','worldcup'],countryRankingGroup);
     eventRankingGender=approvedEnum(m.eventRankingGender,['all','men','women','mixed'],eventRankingGender);
     eventRankingEvent=approvedEnum(m.eventRankingEvent,[...document.querySelectorAll('[data-event-rank]')].map(el=>el.dataset.eventRank),eventRankingEvent);
