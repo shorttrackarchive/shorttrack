@@ -1397,7 +1397,7 @@ let currentLang = 'ko';
     }
 
     function isEventRankingRelay(){
-      return ['womenRelay','menRelay','mixedRelay','womenMixedRelay','menMixedRelay'].includes(eventRankingEvent);
+      return ['allRelays','womenRelay','menRelay','mixedRelay','womenMixedRelay','menMixedRelay'].includes(eventRankingEvent);
     }
 
     
@@ -1422,6 +1422,8 @@ let currentLang = 'ko';
       const event=String(row.event||'').trim().toLowerCase().replace(/\s+/g,' ');
       const gender=String(row.gender||'').trim();
       const selected=eventRankingEvent;
+
+      if(selected==='allRelays') return isRelayEvent(event);
 
       if(['mixedRelay','womenMixedRelay','menMixedRelay'].includes(selected) && event.includes('mixed') && event.includes('relay')){
         return true;
@@ -1460,6 +1462,7 @@ let currentLang = 'ko';
         '500':'500m',
         '1000':'1000m',
         '1500':'1500m',
+        'allRelays':tr('relay'),
         'womenRelay':tr('womenRelay'),
         'menRelay':tr('menRelay'),
         'mixedRelay':tr('mixedRelay'),
