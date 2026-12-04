@@ -1509,7 +1509,6 @@ let currentLang = 'ko';
 
     function rowQualityBadges(row, indexes){
       const badges=[];
-      if(isRelayEvent(row.event)) badges.push({text:currentLang==='en'?'Relay data caution':'계주 주의',level:'warn'});
       if(isWorldChampionshipOverallRow(row)) badges.push({text:currentLang==='en'?'Worlds overall':'세선 종합',level:'info'});
       if(isIndividual3000mEvent(row.event)) badges.push({text:'3000m S.F.',level:'info'});
       if(isOlympicDemonstrationRow(row)) badges.push({text:currentLang==='en'?'Olympic demo':'올림픽 시범',level:'warn'});
@@ -4165,7 +4164,7 @@ let currentLang = 'ko';
 
     function renderTimelineBadges(row){
       if(!isRelayEvent(row.event)) return '';
-      return `<span class="simple-badges"><span class="simple-badge">${tr('relay')}</span><span class="simple-badge warn">${stLang('확인 필요','Needs review')}</span></span>`;
+      return `<span class="simple-badges"><span class="simple-badge">${tr('relay')}</span></span>`;
     }
 
     function renderPlayerTimeline(name){
