@@ -602,7 +602,7 @@
         <td>${rankInEvent}</td>
         <td><strong>${recordEscape(row.time)}</strong></td>
         <td>${recordEscape(row.skater_name)}</td>
-        <td>${recordEscape(row.country)}</td>
+        <td>${countryPageLink(row.country)}</td>
         <td>${recordEscape(row.final_rank)}</td>
         <td>${recordEscape(row.competition_name)}</td>
         <td>${recordEscape(row.season)}</td>
@@ -615,7 +615,7 @@
       return `<article class="mobile-data-card record-mobile-card">
         <div class="mobile-card-topline"><span class="mobile-rank-badge">#${idx + 1}</span><strong class="mobile-record-time">${recordEscape(row.time)}</strong></div>
         <div class="mobile-card-title">${recordEscape(row.skater_name)}</div>
-        <div class="mobile-card-meta">${recordEscape(row.country || '-')} · ${recordEscape(recordEventLabel(row.event))} · ${recordEscape(row.season || '-')}</div>
+        <div class="mobile-card-meta">${countryPageLink(row.country)} · ${recordEscape(recordEventLabel(row.event))} · ${recordEscape(row.season || '-')}</div>
         <details class="mobile-card-more">
           <summary>${recordEscape(tr('details'))}</summary>
           <div class="mobile-card-detail"><span>${recordEscape(tr('competition'))}</span><strong>${recordEscape(row.competition_name || '-')}</strong></div>

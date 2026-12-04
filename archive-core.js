@@ -1296,6 +1296,13 @@ let currentLang = 'ko';
       });
     }
 
+    function countryPageLink(country,label){
+      const code=String(country||'').trim();
+      const display=escapeHtml(label||code||'-');
+      if(!/^[A-Z][A-Z0-9]{2,3}$/.test(code))return display;
+      return `<a class="link" href="?country=${encodeURIComponent(code)}" data-country-code="${code}" onclick="if(!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&!event.altKey){event.preventDefault();openCountryPage(this.dataset.countryCode)}">${display}</a>`;
+    }
+
     function rowInEra(row,start,end){
       const rowSeasonValue = seasonSortValue(row.season, row.year);
       if(start && rowSeasonValue < seasonSortValue(start, start)) return false;
@@ -1580,7 +1587,7 @@ let currentLang = 'ko';
       if(!data.length){wrap.innerHTML=`<div class="empty">${tr('noSearchResults')}</div>`;return;}
       const sorted=sortSearchRows(data);
       const indexes=buildQualityIndexes(medals);
-      wrap.innerHTML=`<div class="table-scroll"><table><thead><tr><th>대회</th><th>시즌</th><th>개최지</th><th>성별</th><th>종목</th><th>메달</th><th>선수/팀</th><th>국가</th><th>기록</th><th>상태</th><th>신고</th></tr></thead><tbody>${sorted.map(row=>`<tr><td><span class="link" onclick="openCompetitionPanel('${escapeJs(row.competition_name)}')">${escapeHtml(row.competition_name)}<br><small>${escapeHtml(row.competition_type)}</small></span></td><td>${escapeHtml(row.season)}</td><td>${escapeHtml(row.city)}</td><td>${genderKorean(row.gender)}</td><td>${escapeHtml(row.event)}</td><td><span class="medal ${escapeHtml(row.medal)}">${medalKorean(row.medal)}</span></td><td>${isRelayEvent(row.event)?escapeHtml(row.skater_name):`<span class="link" onclick="openPlayerPanel('${escapeJs(row.skater_name)}')">${escapeHtml(row.skater_name)}</span>`}</td><td>${escapeHtml(row.country)}</td><td>${escapeHtml(row.time)}</td><td>${renderQualityBadges(row,indexes)}${escapeHtml(row.note||'')}</td><td><button type="button" class="row-report-btn" onclick="reportRowIssue('${escapeJs(rowReportText(row,'검색 결과'))}')">${tr('reportThisRow')}</button></td></tr>`).join('')}</tbody></table></div>`;
+      wrap.innerHTML=`<div class="table-scroll"><table><thead><tr><th>대회</th><th>시즌</th><th>개최지</th><th>성별</th><th>종목</th><th>메달</th><th>선수/팀</th><th>국가</th><th>기록</th><th>상태</th><th>신고</th></tr></thead><tbody>${sorted.map(row=>`<tr><td><span class="link" onclick="openCompetitionPanel('${escapeJs(row.competition_name)}')">${escapeHtml(row.competition_name)}<br><small>${escapeHtml(row.competition_type)}</small></span></td><td>${escapeHtml(row.season)}</td><td>${escapeHtml(row.city)}</td><td>${genderKorean(row.gender)}</td><td>${escapeHtml(row.event)}</td><td><span class="medal ${escapeHtml(row.medal)}">${medalKorean(row.medal)}</span></td><td>${isRelayEvent(row.event)?countryPageLink(row.country,row.skater_name):`<span class="link" onclick="openPlayerPanel('${escapeJs(row.skater_name)}')">${escapeHtml(row.skater_name)}</span>`}</td><td>${countryPageLink(row.country)}</td><td>${escapeHtml(row.time)}</td><td>${renderQualityBadges(row,indexes)}${escapeHtml(row.note||'')}</td><td><button type="button" class="row-report-btn" onclick="reportRowIssue('${escapeJs(rowReportText(row,'검색 결과'))}')">${tr('reportThisRow')}</button></td></tr>`).join('')}</tbody></table></div>`;
     }
     function renderMedalTablePrompt(){
       const wrap=document.getElementById('tableWrap');
@@ -1732,7 +1739,7 @@ let currentLang = 'ko';
         <article class="mobile-data-card rank-mobile-card">
           <div class="mobile-card-topline"><span class="mobile-rank-badge">#${i+1}</span>${skaterCustomScoreEnabled?`<strong class="mobile-record-time">${formatScore(row.customScore)}</strong>`:''}</div>
           <div class="mobile-card-title"><span class="link" onclick="openPlayerPanel('${escapeJs(row.name)}')">${displaySkaterNameHtml(row.name)}</span></div>
-          <div class="mobile-card-meta">${escapeHtml(row.country || '-')} · ${tr('gold')} ${row.total.gold} · ${tr('silver')} ${row.total.silver} · ${tr('bronze')} ${row.total.bronze} · ${tr('total')} ${medalTotal(row.total)}</div>
+          <div class="mobile-card-meta">${countryPageLink(row.country)} · ${tr('gold')} ${row.total.gold} · ${tr('silver')} ${row.total.silver} · ${tr('bronze')} ${row.total.bronze} · ${tr('total')} ${medalTotal(row.total)}</div>
           <div class="mobile-rank-medal-grid">
             <div><span>${tr('olympic')}</span><strong>${row.olympic.gold}/${row.olympic.silver}/${row.olympic.bronze}</strong></div>
             <div><span>${tr('worldChampionships')}</span><strong>${row.worlds.gold}/${row.worlds.silver}/${row.worlds.bronze}</strong></div>
@@ -1799,7 +1806,7 @@ let currentLang = 'ko';
         <tbody>${rows.map((row,i)=>`<tr>
           <td class="rank-col">${i+1}</td>
           <td class="name-col"><span class="link" onclick="openPlayerPanel('${escapeJs(row.name)}')">${displaySkaterNameHtml(row.name)}</span></td>
-          <td class="country-col">${escapeHtml(row.country)}</td>
+          <td class="country-col">${countryPageLink(row.country)}</td>
           <td class="medal-num">${row.olympic.gold}</td><td class="medal-num">${row.olympic.silver}</td><td class="medal-num">${row.olympic.bronze}</td><td class="medal-num rank-total">${medalTotal(row.olympic)}</td>
           <td class="medal-num">${row.worlds.gold}</td><td class="medal-num">${row.worlds.silver}</td><td class="medal-num">${row.worlds.bronze}</td><td class="medal-num rank-total">${medalTotal(row.worlds)}</td>
           ${worldsOverallCells(row)}
@@ -2100,7 +2107,7 @@ let currentLang = 'ko';
       const mobileCards = `<div class="mobile-card-list country-mobile-cards">${ranking.map((row,i)=>`
         <article class="mobile-data-card country-mobile-card">
           <div class="mobile-card-topline"><span class="mobile-rank-badge">#${i+1}</span><strong class="mobile-record-time">${row.total}</strong></div>
-          <div class="mobile-card-title">${escapeHtml(row.country)}</div>
+          <div class="mobile-card-title">${countryPageLink(row.country)}</div>
           <div class="mobile-card-meta">${groupLabel} · ${tr('gold')} ${row.gold} · ${tr('silver')} ${row.silver} · ${tr('bronze')} ${row.bronze}</div>
           <div class="mobile-rank-medal-grid">
             <div><span>${tr('gold')}</span><strong>${row.gold}</strong></div>
@@ -2109,7 +2116,7 @@ let currentLang = 'ko';
           </div>
           <div class="mobile-card-action"><button type="button" class="st-mini-btn" onclick="openCountryPage('${escapeJs(row.country)}')">${tr('countryPage')}</button></div>
         </article>`).join('')}</div>`;
-      wrap.innerHTML=`<div class="subnote">${tr('currentCompetition')}: ${groupLabel} · ${tr('top20')}</div>${mobileCards}<div class="desktop-data-table table-scroll"><table><thead><tr><th>${tr('rank')}</th><th>${tr('country')}</th><th>${tr('gold')}</th><th>${tr('silver')}</th><th>${tr('bronze')}</th><th>${tr('total')}</th></tr></thead><tbody>${ranking.map((row,i)=>`<tr><td>${i+1}</td><td><strong>${escapeHtml(row.country)}</strong></td><td>${row.gold}</td><td>${row.silver}</td><td>${row.bronze}</td><td><strong>${row.total}</strong></td></tr>`).join('')}</tbody></table></div>${rankingLimitControls('country', countryRankingVisibleCount, totalRows)}`;
+      wrap.innerHTML=`<div class="subnote">${tr('currentCompetition')}: ${groupLabel} · ${tr('top20')}</div>${mobileCards}<div class="desktop-data-table table-scroll"><table><thead><tr><th>${tr('rank')}</th><th>${tr('country')}</th><th>${tr('gold')}</th><th>${tr('silver')}</th><th>${tr('bronze')}</th><th>${tr('total')}</th></tr></thead><tbody>${ranking.map((row,i)=>`<tr><td>${i+1}</td><td><strong>${countryPageLink(row.country)}</strong></td><td>${row.gold}</td><td>${row.silver}</td><td>${row.bronze}</td><td><strong>${row.total}</strong></td></tr>`).join('')}</tbody></table></div>${rankingLimitControls('country', countryRankingVisibleCount, totalRows)}`;
     }
 
 
@@ -2194,7 +2201,7 @@ let currentLang = 'ko';
       </div>`;
       const mobileCards = `<div class="mobile-card-list event-rank-mobile-cards">${rows.map((row,i)=>{
         const nameHtml = relayMode
-          ? `<strong>${escapeHtml(row.name)}</strong>`
+          ? `${countryPageLink(row.name)}`
           : `<span class="link" onclick="openPlayerPanel('${escapeJs(row.name)}')">${displaySkaterNameHtml(row.name)}</span>`;
         const action = relayMode
           ? `<button type="button" class="st-mini-btn" onclick="openCountryPage('${escapeJs(row.name)}')">${tr('countryPage')}</button>`
@@ -2202,7 +2209,7 @@ let currentLang = 'ko';
         return `<article class="mobile-data-card event-rank-mobile-card">
           <div class="mobile-card-topline"><span class="mobile-rank-badge">#${i+1}</span><strong class="event-rank-score">${formatScore(row.customScore)}<small>${scoreUnit}</small></strong></div>
           <div class="mobile-card-title"><span>${nameHtml}</span></div>
-          <div class="mobile-card-meta">${escapeHtml(eventRankingLabel())} · ${escapeHtml(eventGenderLabel())}${row.country && !relayMode ? ` · ${escapeHtml(row.country)}` : ''}</div>
+          <div class="mobile-card-meta">${escapeHtml(eventRankingLabel())} · ${escapeHtml(eventGenderLabel())}${row.country && !relayMode ? ` · ${countryPageLink(row.country)}` : ''}</div>
           <div class="event-rank-total-strip">
             <div><span>${tr('gold')}</span><strong>${row.total.gold}</strong></div>
             <div><span>${tr('silver')}</span><strong>${row.total.silver}</strong></div>
@@ -2259,7 +2266,7 @@ let currentLang = 'ko';
         </thead>
         <tbody>${rows.map((row,i)=>`<tr>
           <td class="rank-col">${i+1}</td>
-          <td class="name-col">${relayMode?`<strong>${escapeHtml(row.name)}</strong>`:`<span class="link" onclick="openPlayerPanel('${escapeJs(row.name)}')">${escapeHtml(row.name)}</span>`}</td>
+          <td class="name-col">${relayMode?`${countryPageLink(row.name)}`:`<span class="link" onclick="openPlayerPanel('${escapeJs(row.name)}')">${escapeHtml(row.name)}</span>`}</td>
           <td class="medal-num">${row.olympic.gold}</td><td class="medal-num">${row.olympic.silver}</td><td class="medal-num">${row.olympic.bronze}</td><td class="medal-num rank-total">${medalTotal(row.olympic)}</td>
           <td class="medal-num">${row.worlds.gold}</td><td class="medal-num">${row.worlds.silver}</td><td class="medal-num">${row.worlds.bronze}</td><td class="medal-num rank-total">${medalTotal(row.worlds)}</td>
           <td class="medal-num">${row.worldcup.gold}</td><td class="medal-num">${row.worldcup.silver}</td><td class="medal-num">${row.worldcup.bronze}</td><td class="medal-num rank-total">${medalTotal(row.worldcup)}</td>
@@ -4222,7 +4229,7 @@ let currentLang = 'ko';
       const countryCount=new Set(rows.map(r=>r.country).filter(Boolean)).size;
       const playerCount=new Set(rows.map(r=>r.skater_name).filter(Boolean)).size;
       const countryRows=[...rows.reduce((map,row)=>{const key=row.country||'-'; if(!map.has(key)) map.set(key,{country:key,gold:0,silver:0,bronze:0,total:0}); const item=map.get(key); addMedalCount(item,row.medal); item.total++; return map;},new Map()).values()].sort(rankSort).slice(0,8);
-      const countryTable=countryRows.length?`<div class="spacer"></div><div class="approved-overview-heading">${stLang('국가별 메달 집계','Medal table by country')}</div><div class="table-scroll"><table><thead><tr><th>${tr('country')}</th><th>${tr('gold')}</th><th>${tr('silver')}</th><th>${tr('bronze')}</th><th>${tr('total')}</th></tr></thead><tbody>${countryRows.map(row=>`<tr><td><strong>${escapeHtml(row.country)}</strong></td><td>${row.gold}</td><td>${row.silver}</td><td>${row.bronze}</td><td><strong>${row.total}</strong></td></tr>`).join('')}</tbody></table></div>`:'';
+      const countryTable=countryRows.length?`<div class="spacer"></div><div class="approved-overview-heading">${stLang('국가별 메달 집계','Medal table by country')}</div><div class="table-scroll"><table><thead><tr><th>${tr('country')}</th><th>${tr('gold')}</th><th>${tr('silver')}</th><th>${tr('bronze')}</th><th>${tr('total')}</th></tr></thead><tbody>${countryRows.map(row=>`<tr><td><strong>${countryPageLink(row.country)}</strong></td><td>${row.gold}</td><td>${row.silver}</td><td>${row.bronze}</td><td><strong>${row.total}</strong></td></tr>`).join('')}</tbody></table></div>`:'';
       wrap.innerHTML=`
         <div class="competition-detail-grid">
           <div class="competition-detail-box"><div class="label">${stLang('대회 유형','Competition type')}</div><div class="value">${competitionTypeBadgeHtml(first)}${escapeHtml(first.competition_type||'-')}</div></div>
@@ -4231,7 +4238,7 @@ let currentLang = 'ko';
           <div class="competition-detail-box"><div class="label">${stLang('기록 규모','Record scope')}</div><div class="value">${stLang('종목','Events')} ${eventCount} · ${stLang('선수/팀','Athletes/teams')} ${playerCount} · ${tr('country')} ${countryCount}</div></div>
         </div>
         <div class="approved-overview-heading">${stLang('종목별 포디움','Podiums by event')}</div>
-        <div class="table-scroll"><table><thead><tr><th>${tr('gender')}</th><th>${stLang('종목','Event')}</th><th>${stLang('메달','Medal')}</th><th>${stLang('선수/팀','Athlete/team')}</th><th>${tr('country')}</th><th>${stLang('기록','Time')}</th><th>${stLang('비고','Note')}</th></tr></thead><tbody>${rows.map(row=>`<tr><td>${genderKorean(row.gender)}</td><td>${escapeHtml(row.event)}</td><td><span class="medal ${escapeHtml(row.medal)}">${medalKorean(row.medal)}</span></td><td>${isRelayEvent(row.event)?escapeHtml(row.skater_name):`<span class="link" onclick="openPlayerPanel('${escapeJs(row.skater_name)}')">${escapeHtml(row.skater_name)}</span>`}</td><td>${escapeHtml(row.country)}</td><td>${escapeHtml(row.time)}</td><td>${escapeHtml(row.note)}</td></tr>`).join('')}</tbody></table></div>
+        <div class="table-scroll"><table><thead><tr><th>${tr('gender')}</th><th>${stLang('종목','Event')}</th><th>${stLang('메달','Medal')}</th><th>${stLang('선수/팀','Athlete/team')}</th><th>${tr('country')}</th><th>${stLang('기록','Time')}</th><th>${stLang('비고','Note')}</th></tr></thead><tbody>${rows.map(row=>`<tr><td>${genderKorean(row.gender)}</td><td>${escapeHtml(row.event)}</td><td><span class="medal ${escapeHtml(row.medal)}">${medalKorean(row.medal)}</span></td><td>${isRelayEvent(row.event)?countryPageLink(row.country,row.skater_name):`<span class="link" onclick="openPlayerPanel('${escapeJs(row.skater_name)}')">${escapeHtml(row.skater_name)}</span>`}</td><td>${countryPageLink(row.country)}</td><td>${escapeHtml(row.time)}</td><td>${escapeHtml(row.note)}</td></tr>`).join('')}</tbody></table></div>
         ${countryTable}`;
     }
 
@@ -4467,7 +4474,7 @@ let currentLang = 'ko';
       const sections={skater:playersSection,country:countriesSection,competition:competitionsSection,event:eventsSection,season:seasonsSection};
       const orderMap={skater:['skater','competition','event','country','season'],country:['country','skater','competition','event','season'],competition:['competition','event','skater','country','season'],event:['event','skater','competition','country','season'],season:['season','competition','event','skater','country']};
       const ordered=(orderMap[data.type.key]||orderMap.skater).map(key=>sections[key]);
-      const recentRowsHtml=data.recentRows.length?`<div class="st-result-section" style="grid-column:1/-1"><h3>관련 원자료 일부</h3><div class="table-scroll"><table class="st-result-table"><thead><tr><th>대회</th><th>시즌</th><th>종목</th><th>메달</th><th>선수/팀</th><th>국가</th><th>기록</th></tr></thead><tbody>${data.recentRows.map(row=>`<tr><td>${competitionTypeBadgeHtml(row.competition_type)}${stHtml(row.competition_name||'-')}</td><td>${stHtml(normalizeSeasonLabel(row.season,row.year)||'-')}</td><td>${stHtml(row.event||'-')}</td><td>${stHtml(stMedalLabel(row.medal))}</td><td>${stHtml(row.skater_name||row.team_name||'-')}</td><td>${stHtml(row.country||'-')}</td><td>${stHtml(row.time||'-')}</td></tr>`).join('')}</tbody></table></div></div>`:'';
+      const recentRowsHtml=data.recentRows.length?`<div class="st-result-section" style="grid-column:1/-1"><h3>관련 원자료 일부</h3><div class="table-scroll"><table class="st-result-table"><thead><tr><th>대회</th><th>시즌</th><th>종목</th><th>메달</th><th>선수/팀</th><th>국가</th><th>기록</th></tr></thead><tbody>${data.recentRows.map(row=>`<tr><td>${competitionTypeBadgeHtml(row.competition_type)}${stHtml(row.competition_name||'-')}</td><td>${stHtml(normalizeSeasonLabel(row.season,row.year)||'-')}</td><td>${stHtml(row.event||'-')}</td><td>${stHtml(stMedalLabel(row.medal))}</td><td>${stHtml(row.skater_name||row.team_name||'-')}</td><td>${countryPageLink(row.country)}</td><td>${stHtml(row.time||'-')}</td></tr>`).join('')}</tbody></table></div></div>`:'';
       const suggestions=(data.suggestions||[]).map(v=>`<button type="button" class="suggest-chip" onclick="stSetQuery('${stJs(v)}')">${stHtml(v)}</button>`).join('');
       const emptyHelp=data.total?'':`<div class="notice"><strong>검색 결과가 없습니다.</strong><br>철자, 띄어쓰기, 영문 표기를 조금 바꿔 보세요. 예: Kim Gil-li, KOR, World Tour, 2025-26, 1500m${suggestions?`<div class="suggestion-row">${suggestions}</div>`:''}</div>`;
       view.innerHTML=`<div class="st-search-head"><div><h2>“${stHtml(query)}” 검색 결과</h2><p>검색어 유형에 맞춰 선수·국가·대회·종목·시즌 결과를 따로 정리합니다.</p><span class="st-search-type">${stHtml(data.type.label)}</span><div class="st-count-row"><span class="st-count-chip">전체 ${data.total}건</span><span class="st-count-chip">선수 ${data.players.length}</span><span class="st-count-chip">국가 ${data.countries.length}</span><span class="st-count-chip">대회 ${data.competitions.length}</span><span class="st-count-chip">종목 ${data.events.length}</span><span class="st-count-chip">시즌 ${data.seasons.length}</span></div></div><div class="st-search-actions"><button type="button" class="sort-btn" onclick="stClearSearchView()">검색 초기화</button></div></div>${emptyHelp}${stFeaturedHtml(data)}<div class="st-result-grid">${ordered.join('')}${recentRowsHtml}</div>`;
@@ -4631,7 +4638,7 @@ let currentLang = 'ko';
     };
 
     function stRecentRowsTableHtml(rows, extraClass=''){
-      return `<div class="${extraClass}table-scroll"><table class="st-result-table"><thead><tr><th>대회</th><th>시즌</th><th>종목</th><th>메달</th><th>선수/팀</th><th>국가</th><th>기록</th></tr></thead><tbody>${rows.map(row=>`<tr><td>${competitionTypeBadgeHtml(row.competition_type)}${stHtml(row.competition_name||'-')}</td><td>${stHtml(normalizeSeasonLabel(row.season,row.year)||'-')}</td><td>${stHtml(row.event||'-')}</td><td>${stHtml(stMedalLabel(row.medal))}</td><td>${stHtml(row.skater_name||row.team_name||'-')}</td><td>${stHtml(row.country||'-')}</td><td>${stHtml(row.time||'-')}</td></tr>`).join('')}</tbody></table></div>`;
+      return `<div class="${extraClass}table-scroll"><table class="st-result-table"><thead><tr><th>대회</th><th>시즌</th><th>종목</th><th>메달</th><th>선수/팀</th><th>국가</th><th>기록</th></tr></thead><tbody>${rows.map(row=>`<tr><td>${competitionTypeBadgeHtml(row.competition_type)}${stHtml(row.competition_name||'-')}</td><td>${stHtml(normalizeSeasonLabel(row.season,row.year)||'-')}</td><td>${stHtml(row.event||'-')}</td><td>${stHtml(stMedalLabel(row.medal))}</td><td>${stHtml(row.skater_name||row.team_name||'-')}</td><td>${countryPageLink(row.country)}</td><td>${stHtml(row.time||'-')}</td></tr>`).join('')}</tbody></table></div>`;
     }
     function stMobileRecentRowsHtml(rows){
       return `<div class="mobile-card-list search-mobile-row-cards">${rows.map((row,idx)=>{
@@ -4642,7 +4649,7 @@ let currentLang = 'ko';
         return `<article class="mobile-data-card search-mobile-row-card">
           <div class="mobile-card-topline"><span class="mobile-rank-badge">#${idx+1}</span><strong class="mobile-record-time">${stHtml(row.time||medal||'-')}</strong></div>
           <div class="mobile-card-title">${playerHtml}</div>
-          <div class="mobile-card-meta">${stHtml(row.country||'-')} · ${stHtml(row.event||'-')} · ${stHtml(medal||'-')}</div>
+          <div class="mobile-card-meta">${countryPageLink(row.country)} · ${stHtml(row.event||'-')} · ${stHtml(medal||'-')}</div>
           <details class="mobile-card-more">
             <summary>대회 보기</summary>
             <div class="mobile-card-detail"><span>대회</span><strong>${competitionTypeBadgeHtml(row.competition_type)}${stHtml(row.competition_name||'-')}</strong></div>
@@ -4790,7 +4797,7 @@ let currentLang = 'ko';
       return `<div class="st-search-featured"><div class="st-featured-kicker">${stLang('가장 관련 높은 선수','Top matching skater')}</div><div class="st-featured-title">${stHtml(item.name)}</div><div class="st-featured-meta">${stPlayerMeta(item)}</div>${stButton(stLang('선수 상세 보기','View skater details'), `openPlayerPanel('${stJs(item.name)}')`)}</div>`;
     };
     stRecentRowsTableHtml = function(rows, extraClass=''){
-      return `<div class="${extraClass}table-scroll"><table class="st-result-table"><thead><tr><th>${tr('competition')}</th><th>${tr('season')}</th><th>${tr('event')}</th><th>${stLang('메달','Medal')}</th><th>${tr('skaterTeam')}</th><th>${tr('country')}</th><th>${tr('record')}</th></tr></thead><tbody>${rows.map(row=>`<tr><td>${competitionTypeBadgeHtml(row.competition_type)}${stHtml(row.competition_name||'-')}</td><td>${stHtml(normalizeSeasonLabel(row.season,row.year)||'-')}</td><td>${stHtml(row.event||'-')}</td><td>${stHtml(stMedalLabel(row.medal))}</td><td>${stHtml(row.skater_name||row.team_name||'-')}</td><td>${stHtml(row.country||'-')}</td><td>${stHtml(row.time||'-')}</td></tr>`).join('')}</tbody></table></div>`;
+      return `<div class="${extraClass}table-scroll"><table class="st-result-table"><thead><tr><th>${tr('competition')}</th><th>${tr('season')}</th><th>${tr('event')}</th><th>${stLang('메달','Medal')}</th><th>${tr('skaterTeam')}</th><th>${tr('country')}</th><th>${tr('record')}</th></tr></thead><tbody>${rows.map(row=>`<tr><td>${competitionTypeBadgeHtml(row.competition_type)}${stHtml(row.competition_name||'-')}</td><td>${stHtml(normalizeSeasonLabel(row.season,row.year)||'-')}</td><td>${stHtml(row.event||'-')}</td><td>${stHtml(stMedalLabel(row.medal))}</td><td>${stHtml(row.skater_name||row.team_name||'-')}</td><td>${countryPageLink(row.country)}</td><td>${stHtml(row.time||'-')}</td></tr>`).join('')}</tbody></table></div>`;
     };
     stRenderRecentSearches = function(){
       const section=document.getElementById('searchSection');
@@ -4810,7 +4817,7 @@ let currentLang = 'ko';
         return `<article class="mobile-data-card search-mobile-row-card">
           <div class="mobile-card-topline"><span class="mobile-rank-badge">#${idx+1}</span><strong class="mobile-record-time">${stHtml(row.time||medal||'-')}</strong></div>
           <div class="mobile-card-title">${playerHtml}</div>
-          <div class="mobile-card-meta">${stHtml(row.country||'-')} · ${stHtml(row.event||'-')} · ${stHtml(medal||'-')}</div>
+          <div class="mobile-card-meta">${countryPageLink(row.country)} · ${stHtml(row.event||'-')} · ${stHtml(medal||'-')}</div>
           <details class="mobile-card-more">
             <summary>${stLang('대회 보기','View competition')}</summary>
             <div class="mobile-card-detail"><span>${tr('competition')}</span><strong>${competitionTypeBadgeHtml(row.competition_type)}${stHtml(row.competition_name||'-')}</strong></div>
@@ -5139,7 +5146,7 @@ let currentLang = 'ko';
         return `<article class="mobile-data-card lap-mobile-card">
           <div class="mobile-card-topline"><span class="mobile-rank-badge">#${idx+1}</span><strong class="mobile-record-time">${row.lap_time.toFixed(2)}</strong></div>
           <div class="mobile-card-title">${escapeHtml(row.skater_name || '-')}</div>
-          <div class="mobile-card-meta">${escapeHtml(row.country || '-')} · ${escapeHtml(row.gender || '-')} · ${escapeHtml(row.event || '-')}</div>
+          <div class="mobile-card-meta">${countryPageLink(row.country)} · ${escapeHtml(row.gender || '-')} · ${escapeHtml(row.event || '-')}</div>
           <details class="mobile-card-more">
             <summary>${escapeHtml(tr('details'))}</summary>
             <div class="mobile-card-detail"><span>${escapeHtml(tr('competition'))}</span><strong>${escapeHtml(row.competition_name || '-')}</strong></div>
@@ -5156,7 +5163,7 @@ let currentLang = 'ko';
         const context=row.manual_context || row.auto_context || 'unknown';
         const basis=lapBasisText(row);
         return `<tr>
-          <td>${idx+1}</td><td><strong>${row.lap_time.toFixed(2)}</strong></td><td>${escapeHtml(row.skater_name)}</td><td>${escapeHtml(row.country)}</td><td>${escapeHtml(row.gender)}</td><td>${escapeHtml(row.event)}</td><td>${escapeHtml(row.competition_name)}</td><td>${escapeHtml(row.season)}</td><td>${escapeHtml(row.round)}</td><td>${escapeHtml(row.heat)}</td><td>${row.lap_no||''}</td><td><span class="lap-badge ${lapContextClass(context)}">${lapContextLabel(context)}</span></td><td>${escapeHtml(basis)}</td>
+          <td>${idx+1}</td><td><strong>${row.lap_time.toFixed(2)}</strong></td><td>${escapeHtml(row.skater_name)}</td><td>${countryPageLink(row.country)}</td><td>${escapeHtml(row.gender)}</td><td>${escapeHtml(row.event)}</td><td>${escapeHtml(row.competition_name)}</td><td>${escapeHtml(row.season)}</td><td>${escapeHtml(row.round)}</td><td>${escapeHtml(row.heat)}</td><td>${row.lap_no||''}</td><td><span class="lap-badge ${lapContextClass(context)}">${lapContextLabel(context)}</span></td><td>${escapeHtml(basis)}</td>
         </tr>`;
       }).join('')}</tbody></table></div><div class="subnote">${currentLang==='en' ? `${tr('totalShown')}: ${visible.length.toLocaleString('en-US')} ${tr('shownCount')} ${tr('ofCount')} ${rows.length.toLocaleString('en-US')}` : `${tr('totalShown')} ${rows.length.toLocaleString('ko-KR')}${tr('ofCount')} ${visible.length.toLocaleString('ko-KR')}${tr('shownCount')}`}</div>${moreControls}`;
       wrap.innerHTML=html;
