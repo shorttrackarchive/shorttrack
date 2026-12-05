@@ -578,7 +578,7 @@ let currentLang = 'ko';
       }));
 
       document.querySelectorAll('[data-relay-group]').forEach(btn=>btn.addEventListener('click',()=>{
-        eventRelayGroup=btn.dataset.relayGroup;resetEventRankingVisibleCount();renderEventRanking(getFilteredEventRankingMedals());
+        eventRelayGroup=btn.dataset.relayGroup;updateEventGenderTabs();resetEventRankingVisibleCount();renderEventRanking(getFilteredEventRankingMedals());
         updateRelayGroups();
       }));
       document.querySelectorAll('.skater-mode-tab').forEach(btn=>btn.addEventListener('click',()=>{
@@ -1400,7 +1400,8 @@ let currentLang = 'ko';
       return source
         .filter(row=>rowMatchesEventRankingBaseFilters(row,q))
         .filter(row=>shouldIncludeEventRankingRow(row))
-        .filter(row=>eventRankingMatch(row));
+        .filter(row=>eventRankingMatch(row))
+        .filter(row=>!isEventRankingRelay() || eventRelayByCountry() || eventRankingGender==='all' || relayAthleteGender(row)===eventRankingGender);
     }
 
     function isEventRankingRelay(){
@@ -1453,15 +1454,24 @@ let currentLang = 'ko';
       return false;
     }
 
+    function relayAthleteGender(row){
+      const mixed = /mixed/i.test(row.event || '') || /^mixed$/i.test(row.gender || '');
+      const master = archiveMasterById.get(row.athlete_id);
+      const gender = String((mixed ? master?.gender : row.gender) || '').trim().toLowerCase();
+      if(['men','male','m'].includes(gender)) return 'men';
+      if(['women','female','f'].includes(gender)) return 'women';
+      return '';
+    }
+
     function updateEventGenderTabs(){
       updateRelayGroups();
-      const relaySelected = isEventRankingRelay();
-      const tabs=[...document.querySelectorAll('.event-rank-gender-tab')];
-      tabs.forEach(btn=>btn.disabled = relaySelected && btn.dataset.eventRankGender !== 'all');
-      if(relaySelected){
-        eventRankingGender='all';
-        tabs.forEach(btn=>btn.classList.toggle('active', btn.dataset.eventRankGender === 'all'));
-      }
+      const countryRanking = eventRelayByCountry();
+      if(countryRanking) eventRankingGender='all';
+      document.querySelectorAll('.event-rank-gender-tab').forEach(button=>{
+        const gender=button.dataset.eventRankGender;
+        button.disabled=countryRanking && gender!=='all';
+        button.classList.toggle('active',gender===eventRankingGender);
+      });
     }
 
     function eventRankingLabel(){
@@ -1480,7 +1490,7 @@ let currentLang = 'ko';
     }
 
     function eventGenderLabel(){
-      if(isEventRankingRelay()) return tr('all');
+      if(eventRelayByCountry()) return tr('all');
       if(eventRankingGender==='men') return tr('men');
       if(eventRankingGender==='women') return tr('women');
       return tr('all');
