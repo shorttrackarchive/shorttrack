@@ -4267,8 +4267,29 @@ let currentLang = 'ko';
           <div class="competition-detail-box"><div class="label">${stLang('기록 규모','Record scope')}</div><div class="value">${stLang('종목','Events')} ${eventCount} · ${stLang('선수/팀','Athletes/teams')} ${playerCount} · ${tr('country')} ${countryCount}</div></div>
         </div>
         <div class="approved-overview-heading">${stLang('종목별 포디움','Podiums by event')}</div>
-        <div class="table-scroll"><table><thead><tr><th>${tr('gender')}</th><th>${stLang('종목','Event')}</th><th>${stLang('메달','Medal')}</th><th>${stLang('선수/팀','Athlete/team')}</th><th>${tr('country')}</th><th>${stLang('기록','Time')}</th></tr></thead><tbody>${rows.map(row=>`<tr><td>${genderKorean(row.gender)}</td><td>${escapeHtml(row.event)}</td><td><span class="medal ${escapeHtml(row.medal)}">${medalKorean(row.medal)}</span></td><td>${isRelayEvent(row.event)?countryPageLink(row.country,row.skater_name):`<span class="link" onclick="openPlayerPanel('${escapeJs(row.skater_name)}')">${escapeHtml(row.skater_name)}</span>`}</td><td>${countryPageLink(row.country)}</td><td><strong>${escapeHtml(row.time)}</strong></td></tr>`).join('')}</tbody></table></div>
+        ${renderCompetitionPodiums(rows)}
         ${countryTable}`;
+    }
+
+    function renderCompetitionPodiums(rows){
+      const groups=new Map();
+      for(const row of rows){
+        const key=JSON.stringify([row.gender,row.event]);
+        if(!groups.has(key)) groups.set(key,[]);
+        groups.get(key).push(row);
+      }
+      return `<div class="competition-podiums">${[...groups.values()].map(group=>{
+        const {gender,event}=group[0];
+        const relay=isRelayEvent(event);
+        return `<table class="competition-podium">
+          <caption>${genderKorean(gender)} · ${escapeHtml(event)}</caption>
+          <thead><tr><th>${tr('medal')}</th><th>${relay?stLang('팀','Team'):tr('skater')}</th>${relay?'':`<th>${tr('country')}</th>`}<th>${stLang('기록','Time')}</th></tr></thead>
+          <tbody>${group.map(row=>{
+            const name=relay?countryPageLink(row.country,row.skater_name||row.country):`<button type="button" class="link podium-skater" onclick="openPlayerPanel('${escapeHtml(escapeJs(row.skater_name))}')">${escapeHtml(row.skater_name)}</button>`;
+            return `<tr><td><span class="medal ${escapeHtml(row.medal)}">${medalKorean(row.medal)}</span></td><td>${name}</td>${relay?'':`<td>${countryPageLink(row.country)}</td>`}<td><strong>${escapeHtml(row.time||'—')}</strong></td></tr>`;
+          }).join('')}</tbody>
+        </table>`;
+      }).join('')}</div>`;
     }
 
     function setupSearchAutocomplete(){

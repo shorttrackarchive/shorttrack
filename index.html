@@ -48,14 +48,26 @@
   <link rel="stylesheet" href="ui-review.css?v=20261202medals" />
   <link rel="stylesheet" href="palettes.css?v=20261205logo" />
   <style>.brand-mark{width:56px;height:48px;object-fit:contain}</style>
-  <link rel="preload" as="script" href="archive-core.js?v=20261205results" />
+  <link rel="preload" as="script" href="archive-core.js?v=20261205compactpodiums" />
   <link rel="preload" as="script" href="player-badges.js?v=20261109split" />
-  <link rel="preload" as="script" href="event-records.js?v=20261205results" />
+  <link rel="preload" as="script" href="event-records.js?v=20261205compactpodiums" />
   <link rel="preload" as="script" href="tier-maker.js?v=20261109split" />
   <link rel="preload" as="script" href="mobile-ui.js?v=20261109split" />
   <link rel="preload" as="script" href="archive-directories.js?v=20261109split" />
   <link rel="preload" as="script" href="archive-navigation.js?v=20261205en" />
   <link rel="preload" as="script" href="archive-media.js?v=20261109split" />
+  <style>
+    .competition-podiums{display:grid;gap:14px;max-width:650px}
+    .competition-podiums .competition-podium{display:table;width:100%;min-width:0;white-space:normal;table-layout:auto}
+    .competition-podium caption{text-align:left;font-weight:750;padding:6px 8px;color:var(--text-primary,var(--text))}
+    .competition-podium th,.competition-podium td{padding:6px 8px;line-height:1.3}
+    .competition-podium th:first-child,.competition-podium td:first-child{width:1%;white-space:nowrap}
+    .competition-podium th:last-child,.competition-podium td:last-child{text-align:right;width:1%;white-space:nowrap;font-variant-numeric:tabular-nums}
+    .competition-podium td:nth-child(2){overflow-wrap:anywhere}
+    .competition-podium .medal{padding:3px 6px}
+    .competition-podium .podium-skater{display:inline;padding:0;border:0;background:none;min-height:0;font:inherit;font-weight:700;text-align:left}
+    @media(max-width:480px){.competition-podium th,.competition-podium td{padding:5px;font-size:12px}}
+  </style>
 </head>
 <body>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
@@ -1300,7 +1312,7 @@
 
   </main>
 
-<script src="archive-core.js?v=20261205results"></script>
+<script src="archive-core.js?v=20261205compactpodiums"></script>
 
 
 
@@ -1308,7 +1320,7 @@
 <script src="player-badges.js?v=20261109split"></script>
 
 
-<script src="event-records.js?v=20261205results"></script>
+<script src="event-records.js?v=20261205compactpodiums"></script>
 
 
 <script src="tier-maker.js?v=20261109split"></script>
