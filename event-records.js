@@ -597,7 +597,6 @@
         rankInEvent = 0;
       }
       rankInEvent += 1;
-      const source = row.source_url ? `<a class="record-source-link" href="${recordEscape(row.source_url)}" target="_blank" rel="noopener">${recordEscape(tr('view'))}</a>` : '';
       return `<tr>
         <td>${rankInEvent}</td>
         <td><strong>${recordEscape(row.time)}</strong></td>
@@ -606,12 +605,10 @@
         <td>${recordEscape(row.final_rank)}</td>
         <td>${recordEscape(row.competition_name)}</td>
         <td>${recordEscape(row.season)}</td>
-        <td>${source}</td>
       </tr>`;
     }).join('');
 
     const cards = `<div class="mobile-card-list record-mobile-cards">${visible.map((row, idx) => {
-      const source = row.source_url ? `<a class="record-source-link" href="${recordEscape(row.source_url)}" target="_blank" rel="noopener">${recordEscape(tr('viewSource'))}</a>` : '';
       return `<article class="mobile-data-card record-mobile-card">
         <div class="mobile-card-topline"><span class="mobile-rank-badge">#${idx + 1}</span><strong class="mobile-record-time">${recordEscape(row.time)}</strong></div>
         <div class="mobile-card-title">${recordEscape(row.skater_name)}</div>
@@ -620,7 +617,6 @@
           <summary>${recordEscape(tr('details'))}</summary>
           <div class="mobile-card-detail"><span>${recordEscape(tr('competition'))}</span><strong>${recordEscape(row.competition_name || '-')}</strong></div>
           <div class="mobile-card-detail"><span>${recordEscape(tr('recordFinalRank'))}</span><strong>${recordEscape(row.final_rank || '-')}</strong></div>
-          ${source ? `<div class="mobile-card-action">${source}</div>` : ''}
         </details>
       </article>`;
     }).join('')}</div>`;
@@ -631,7 +627,7 @@
     const moreControls = eventRecordMoreControls(visible.length, rows.length);
     wrap.innerHTML = `${archiveRecordConditionsHtml()}${cards}<div class="desktop-data-table table-scroll"><table>
       <thead><tr>
-        <th>${recordEscape(tr('rank'))}</th><th>${recordEscape(tr('record'))}</th><th>${recordEscape(tr('skaterTeam'))}</th><th>${recordEscape(tr('country'))}</th><th>${recordEscape(tr('recordFinalRank'))}</th><th>${recordEscape(tr('competition'))}</th><th>${recordEscape(tr('season'))}</th><th>${recordEscape(tr('source'))}</th>
+        <th>${recordEscape(tr('rank'))}</th><th>${recordEscape(tr('record'))}</th><th>${recordEscape(tr('skaterTeam'))}</th><th>${recordEscape(tr('country'))}</th><th>${recordEscape(tr('recordFinalRank'))}</th><th>${recordEscape(tr('competition'))}</th><th>${recordEscape(tr('season'))}</th>
       </tr></thead>
       <tbody>${body}</tbody>
     </table></div>

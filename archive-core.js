@@ -2976,24 +2976,24 @@ let currentLang = 'ko';
       const tableRows=events.map(event=>{
         const row=bestByEvent.get(event);
         if(!row){
-          return `<tr><td><strong>${event}</strong></td><td colspan="5" class="muted">${escapeHtml(archiveRecordStateText())}</td></tr>`;
+          return `<tr><td><strong>${event}</strong></td><td colspan="4" class="muted">${escapeHtml(archiveRecordStateText())}</td></tr>`;
         }
         const time=row.time||row.best_time||'';
         const comp=[row.competition_name,row.round].filter(Boolean).join(' · ') || '-';
         const season=row.season||row.year||'-';
-        const source=archiveSourceLabel(row.source||'수동 입력');
-        const note=[source,row.note].filter(Boolean).join(' · ');
+
+
         return `<tr>
           <td><strong>${event}</strong></td>
           <td><strong>${escapeHtml(time)}</strong></td>
           <td>${escapeHtml(comp)}</td>
           <td>${escapeHtml(row.competition_type||'-')}</td>
           <td>${escapeHtml(season)}</td>
-          <td>${archiveSourceHtml(row)}${row.note ? `<br><small>${escapeHtml(row.note)}</small>` : ''}</td>
+          
         </tr>`;
       }).join('');
 
-      wrap.innerHTML=`<div class="table-scroll"><table><thead><tr><th>${tr('event')}</th><th>${stLang('수록 최고기록','Best recorded time')}</th><th>${stLang('대회/라운드','Competition/round')}</th><th>${stLang('구분','Type')}</th><th>${tr('season')}</th><th>${tr('source')}</th></tr></thead><tbody>${tableRows}</tbody></table></div>`;
+      wrap.innerHTML=`<div class="table-scroll"><table><thead><tr><th>${tr('event')}</th><th>${stLang('수록 최고기록','Best recorded time')}</th><th>${stLang('대회/라운드','Competition/round')}</th><th>${stLang('구분','Type')}</th><th>${tr('season')}</th></tr></thead><tbody>${tableRows}</tbody></table></div>`;
     }
 
     
@@ -4134,8 +4134,8 @@ let currentLang = 'ko';
       const pbEvents=['500m','1000m','1500m'];
       const bestTimeRows=pbEvents.map(event=>{
         const row=bestMap.get(event);
-        if(!row) return `<tr><td><strong>${personalBestDisplayEvent(event)}</strong></td><td colspan="5" class="muted">${archiveRecordStateText()}</td></tr>`;
-        const source=archiveSourceLabel(row.source);
+        if(!row) return `<tr><td><strong>${personalBestDisplayEvent(event)}</strong></td><td colspan="4" class="muted">${archiveRecordStateText()}</td></tr>`;
+
         const comp=[row.competition_name,row.round].filter(Boolean).join(' · ') || '-';
         return `<tr>
           <td><strong>${personalBestDisplayEvent(event)}</strong></td>
@@ -4143,7 +4143,7 @@ let currentLang = 'ko';
           <td>${escapeHtml(comp)}</td>
           <td>${escapeHtml(row.competition_type||'-')}</td>
           <td>${escapeHtml(row.season||row.year||'-')}</td>
-          <td>${archiveSourceHtml(row)}</td>
+          
         </tr>`;
       }).join('');
 
@@ -4188,7 +4188,7 @@ let currentLang = 'ko';
           </div>
           <div>
             <div class="approved-overview-heading">${stLang('수록 경기 중 최고기록','Best recorded times')}</div>
-            <div class="table-scroll"><table><thead><tr><th>${tr('event')}</th><th>${stLang('수록 최고기록','Best recorded time')}</th><th>${stLang('대회/라운드','Competition/round')}</th><th>${stLang('구분','Type')}</th><th>${stLang('시즌/연도','Season/year')}</th><th>${stLang('출처','Source')}</th></tr></thead><tbody>${bestTimeRows}</tbody></table></div>
+            <div class="table-scroll"><table><thead><tr><th>${tr('event')}</th><th>${stLang('수록 최고기록','Best recorded time')}</th><th>${stLang('대회/라운드','Competition/round')}</th><th>${stLang('구분','Type')}</th><th>${stLang('시즌/연도','Season/year')}</th></tr></thead><tbody>${bestTimeRows}</tbody></table></div>
           </div>
         </div>`;
     }
@@ -4267,7 +4267,7 @@ let currentLang = 'ko';
           <div class="competition-detail-box"><div class="label">${stLang('기록 규모','Record scope')}</div><div class="value">${stLang('종목','Events')} ${eventCount} · ${stLang('선수/팀','Athletes/teams')} ${playerCount} · ${tr('country')} ${countryCount}</div></div>
         </div>
         <div class="approved-overview-heading">${stLang('종목별 포디움','Podiums by event')}</div>
-        <div class="table-scroll"><table><thead><tr><th>${tr('gender')}</th><th>${stLang('종목','Event')}</th><th>${stLang('메달','Medal')}</th><th>${stLang('선수/팀','Athlete/team')}</th><th>${tr('country')}</th><th>${stLang('기록','Time')}</th><th>${stLang('비고','Note')}</th></tr></thead><tbody>${rows.map(row=>`<tr><td>${genderKorean(row.gender)}</td><td>${escapeHtml(row.event)}</td><td><span class="medal ${escapeHtml(row.medal)}">${medalKorean(row.medal)}</span></td><td>${isRelayEvent(row.event)?countryPageLink(row.country,row.skater_name):`<span class="link" onclick="openPlayerPanel('${escapeJs(row.skater_name)}')">${escapeHtml(row.skater_name)}</span>`}</td><td>${countryPageLink(row.country)}</td><td>${escapeHtml(row.time)}</td><td>${escapeHtml(row.note)}</td></tr>`).join('')}</tbody></table></div>
+        <div class="table-scroll"><table><thead><tr><th>${tr('gender')}</th><th>${stLang('종목','Event')}</th><th>${stLang('메달','Medal')}</th><th>${stLang('선수/팀','Athlete/team')}</th><th>${tr('country')}</th><th>${stLang('기록','Time')}</th></tr></thead><tbody>${rows.map(row=>`<tr><td>${genderKorean(row.gender)}</td><td>${escapeHtml(row.event)}</td><td><span class="medal ${escapeHtml(row.medal)}">${medalKorean(row.medal)}</span></td><td>${isRelayEvent(row.event)?countryPageLink(row.country,row.skater_name):`<span class="link" onclick="openPlayerPanel('${escapeJs(row.skater_name)}')">${escapeHtml(row.skater_name)}</span>`}</td><td>${countryPageLink(row.country)}</td><td><strong>${escapeHtml(row.time)}</strong></td></tr>`).join('')}</tbody></table></div>
         ${countryTable}`;
     }
 
@@ -5171,7 +5171,7 @@ let currentLang = 'ko';
       }
       const cards=`<div class="mobile-card-list lap-mobile-cards">${visible.map((row,idx)=>{
         const context=row.manual_context || row.auto_context || 'unknown';
-        const basis=lapBasisText(row);
+        
         return `<article class="mobile-data-card lap-mobile-card">
           <div class="mobile-card-topline"><span class="mobile-rank-badge">#${idx+1}</span><strong class="mobile-record-time">${row.lap_time.toFixed(2)}</strong></div>
           <div class="mobile-card-title">${escapeHtml(row.skater_name || '-')}</div>
@@ -5181,18 +5181,18 @@ let currentLang = 'ko';
             <div class="mobile-card-detail"><span>${escapeHtml(tr('competition'))}</span><strong>${escapeHtml(row.competition_name || '-')}</strong></div>
             <div class="mobile-card-detail"><span>${escapeHtml(tr('seasonRound'))}</span><strong>${escapeHtml(row.season || '-')} · ${escapeHtml(row.round || '-')} · H${escapeHtml(row.heat || '-')}</strong></div>
             <div class="mobile-card-detail"><span>${escapeHtml(tr('lap'))} / ${escapeHtml(tr('category'))}</span><strong>${row.lap_no || '-'} · <span class="lap-badge ${lapContextClass(context)}">${lapContextLabel(context)}</span></strong></div>
-            <div class="mobile-card-detail"><span>${escapeHtml(tr('basis'))}</span><strong>${escapeHtml(basis)}</strong></div>
+            
           </details>
         </article>`;
       }).join('')}</div>`;
       const moreControls=lapRankingMoreControls(visible.length, rows.length);
       const html=`${cards}<div class="desktop-data-table table-scroll"><table><thead><tr>
-        <th>${escapeHtml(tr('rank'))}</th><th>${escapeHtml(tr('lapTime'))}</th><th>${escapeHtml(tr('skater'))}</th><th>${escapeHtml(tr('country'))}</th><th>${escapeHtml(tr('gender'))}</th><th>${escapeHtml(tr('event'))}</th><th>${escapeHtml(tr('competition'))}</th><th>${escapeHtml(tr('season'))}</th><th>${escapeHtml(tr('round'))}</th><th>${escapeHtml(tr('heat'))}</th><th>${escapeHtml(tr('lap'))}</th><th>${escapeHtml(tr('category'))}</th><th>${escapeHtml(tr('basis'))}</th>
+        <th>${escapeHtml(tr('rank'))}</th><th>${escapeHtml(tr('lapTime'))}</th><th>${escapeHtml(tr('skater'))}</th><th>${escapeHtml(tr('country'))}</th><th>${escapeHtml(tr('gender'))}</th><th>${escapeHtml(tr('event'))}</th><th>${escapeHtml(tr('competition'))}</th><th>${escapeHtml(tr('season'))}</th><th>${escapeHtml(tr('round'))}</th><th>${escapeHtml(tr('heat'))}</th><th>${escapeHtml(tr('lap'))}</th><th>${escapeHtml(tr('category'))}</th>
       </tr></thead><tbody>${visible.map((row,idx)=>{
         const context=row.manual_context || row.auto_context || 'unknown';
-        const basis=lapBasisText(row);
+        
         return `<tr>
-          <td>${idx+1}</td><td><strong>${row.lap_time.toFixed(2)}</strong></td><td>${escapeHtml(row.skater_name)}</td><td>${countryPageLink(row.country)}</td><td>${escapeHtml(row.gender)}</td><td>${escapeHtml(row.event)}</td><td>${escapeHtml(row.competition_name)}</td><td>${escapeHtml(row.season)}</td><td>${escapeHtml(row.round)}</td><td>${escapeHtml(row.heat)}</td><td>${row.lap_no||''}</td><td><span class="lap-badge ${lapContextClass(context)}">${lapContextLabel(context)}</span></td><td>${escapeHtml(basis)}</td>
+          <td>${idx+1}</td><td><strong>${row.lap_time.toFixed(2)}</strong></td><td>${escapeHtml(row.skater_name)}</td><td>${countryPageLink(row.country)}</td><td>${escapeHtml(row.gender)}</td><td>${escapeHtml(row.event)}</td><td>${escapeHtml(row.competition_name)}</td><td>${escapeHtml(row.season)}</td><td>${escapeHtml(row.round)}</td><td>${escapeHtml(row.heat)}</td><td>${row.lap_no||''}</td><td><span class="lap-badge ${lapContextClass(context)}">${lapContextLabel(context)}</span></td>
         </tr>`;
       }).join('')}</tbody></table></div><div class="subnote">${currentLang==='en' ? `${tr('totalShown')}: ${visible.length.toLocaleString('en-US')} ${tr('shownCount')} ${tr('ofCount')} ${rows.length.toLocaleString('en-US')}` : `${tr('totalShown')} ${rows.length.toLocaleString('ko-KR')}${tr('ofCount')} ${visible.length.toLocaleString('ko-KR')}${tr('shownCount')}`}</div>${moreControls}`;
       wrap.innerHTML=html;
