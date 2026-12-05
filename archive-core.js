@@ -141,7 +141,7 @@ let currentLang = 'ko';
       rulesSourceNote:'출처: ISU Sports Rules - Short Track, Rule 291·296·297 및 ISU Short Track Infringement Language and Code 2025/26.',
       skaterName:'선수명', skaterInfo:'선수 정보', playerAchievementLabel:'선수 주요 업적', totalMedals:'총 메달', copyLink:'링크 복사',
       playerTimelineAction:'타임라인 보기', playerTimelineEmpty:'타임라인 보기 버튼을 누르면 표시됩니다.',
-      competitionNameLabel:'대회명', competitionInfoLabel:'대회 정보', competitionMedalTableTitle:'대회별 메달표', competitionMedalTableDesc:'해당 대회의 종목별 금·은·동 포디움입니다.', competitionBestTimeTitle:'대회별 최고기록 입력 현황', competitionBestTimeDesc:'메달 탭에 입력된 유효 기록의 수와 종목별 가장 빠른 기록을 보여 줍니다.',
+      competitionNameLabel:'대회명', competitionInfoLabel:'대회 정보', competitionMedalTableTitle:'대회별 메달표', competitionMedalTableDesc:'해당 대회의 종목별 금·은·동 포디움입니다.', competitionBestTimeTitle:'대회별 최고기록 입력 현황', competitionBestTimeDesc:'best_times 시트에 입력된 선수별 최종 최고기록 행 수를 요약합니다.',
       countryInfoLabel:'국가별 관련 기록', seasonInfoLabel:'시즌별 관련 기록', selectCountryPrompt:'국가를 선택해 주세요.', selectSeasonPrompt:'시즌을 선택해 주세요.',
       tierMakerTitle:'티어메이커', tierMakerDesc:'선수 카드를 직접 드래그해 S/A/B/C/D/보류 티어표를 만들 수 있습니다. 공식 평가가 아닌 사용자 제작용 기능입니다.', tierSearch:'선수 검색', tierSearchPlaceholder:'선수명 또는 국가 검색', mixedRelayIncluded:'혼성/계주 포함', tierSource:'선수 범위', tierMedalSkaters:'메달 기록 보유 선수', tierAllSkaters:'전체 선수', refresh:'새로고침', reset:'초기화', tierNote:'티어 이름은 직접 클릭해서 수정할 수 있습니다. 선수 카드는 드래그해서 티어 칸이나 왼쪽 선수 목록으로 옮길 수 있습니다.', tierPoolTitle:'선수 목록', tierPoolEmpty:'데이터를 불러온 뒤 표시됩니다.', tierBoardTitle:'티어표', saveImage:'이미지 저장', copyText:'텍스트 복사', generateText:'텍스트 만들기', tierCopyPlaceholder:'텍스트 만들기를 누르면 티어표 결과가 여기에 표시됩니다.', tierNoSkater:'조건에 맞는 선수가 없습니다.', tierDragHere:'여기로 드래그', tierResetConfirm:'현재 티어 배치를 초기화할까요?', tierCopied:'티어표 텍스트를 복사했습니다.', tierCopyManual:'자동 복사가 막혔습니다. 아래 텍스트를 직접 복사해 주세요.', tierExportTitle:'쇼트트랙 선수 티어표', tierImageFail:'이미지 저장에 실패했습니다. 브라우저 보안 제한일 수 있습니다. 텍스트 복사를 이용해 주세요.', tierImageRetry:'이미지 저장에 실패했습니다. 다시 시도해 주세요.', noRecord:'기록 없음',
       cardCustomGradePlaceholder:'예: ACE', fanCardImagePlaceholder:'이미지 URL을 입력하면 여기에 표시됩니다.', fanStatStamina:'체력', fanStatSpeed:'스피드', fanStatStart:'스타트', fanStatPhysical:'몸싸움', fanStatOutside:'아웃코스', fanStatInside:'인코스', fanStatRaceCraft:'경기운영', fanStatMarking:'코스마킹',
@@ -177,7 +177,7 @@ let currentLang = 'ko';
       rulesSourceNote:'Source: ISU Sports Rules - Short Track, Rules 291, 296, 297, and ISU Short Track Infringement Language and Code 2025/26.',
       skaterName:'Skater name', skaterInfo:'Skater information', playerAchievementLabel:'Skater achievements', totalMedals:'Total medals', copyLink:'Copy link',
       playerTimelineTitle:'Career timeline', playerTimelineDesc:'Shows the skater medal history in reverse season order.', playerTimelineAction:'View timeline', playerTimelineEmpty:'Press View timeline to display this section.', dataLoaded:'Data loaded',
-      competitionNameLabel:'Competition name', competitionInfoLabel:'Competition information', competitionMedalTableTitle:'Competition Medal Table', competitionMedalTableDesc:'Gold, silver, and bronze podiums by event for this competition.', competitionBestTimeTitle:'Best-Time Entry Coverage', competitionBestTimeDesc:'Shows valid times entered in the medals sheet and the fastest recorded time for each event.',
+      competitionNameLabel:'Competition name', competitionInfoLabel:'Competition information', competitionMedalTableTitle:'Competition Medal Table', competitionMedalTableDesc:'Gold, silver, and bronze podiums by event for this competition.', competitionBestTimeTitle:'Best-Time Entry Coverage', competitionBestTimeDesc:'Summarizes final personal-best rows entered in the best_times sheet for this competition.',
       countryInfoLabel:'Country-related records', seasonInfoLabel:'Season-related records', selectCountryPrompt:'Select a country.', selectSeasonPrompt:'Select a season.',
       tierMakerTitle:'Tier Maker', tierMakerDesc:'Drag skater cards into S/A/B/C/D/Hold tiers. This is a user-made tool, not an official evaluation.', tierSearch:'Skater search', tierSearchPlaceholder:'Search skater or country', mixedRelayIncluded:'Mixed / relays included', tierSource:'Skater pool', tierMedalSkaters:'Skaters with medal records', tierAllSkaters:'All skaters', refresh:'Refresh', reset:'Reset', tierNote:'Tier names are editable. Drag skater cards into tier rows or back to the skater list.', tierPoolTitle:'Skater list', tierPoolEmpty:'Skaters appear after the data loads.', tierBoardTitle:'Tier board', saveImage:'Save image', copyText:'Copy text', generateText:'Generate text', tierCopyPlaceholder:'Press Generate text to show the tier-board result here.', tierNoSkater:'No skaters match these filters.', tierDragHere:'Drag here', tierResetConfirm:'Reset the current tier board?', tierCopied:'Tier-board text copied.', tierCopyManual:'Automatic copy was blocked. Select and copy the text below.', tierExportTitle:'Short Track Skater Tier Board', tierImageFail:'Could not save the image. This may be a browser security limitation. Use text copy instead.', tierImageRetry:'Could not save the image. Please try again.', noRecord:'No records',
       cardCustomGradePlaceholder:'e.g. ACE', fanCardImagePlaceholder:'Enter an image URL to display it here.', fanStatStamina:'Stamina', fanStatSpeed:'Speed', fanStatStart:'Start', fanStatPhysical:'Physicality', fanStatOutside:'Outside pass', fanStatInside:'Inside pass', fanStatRaceCraft:'Race craft', fanStatMarking:'Course marking',
@@ -2985,29 +2985,7 @@ let currentLang = 'ko';
     function renderCompetitionLapSummary(name){
       const wrap=document.getElementById('competitionBestTimeSummary');
       if(!wrap) return;
-      const groups=new Map();
-      for(const row of medals){
-        if(row.competition_name!==name || !row.event) continue;
-        const key=JSON.stringify([row.gender,row.event]);
-        if(!groups.has(key)) groups.set(key,{gender:row.gender,event:row.event,total:0,count:0,best:null});
-        const group=groups.get(key);
-        group.total++;
-        const time=String(row.time ?? '').trim();
-        if(!/^(?:\d+:){0,2}\d+(?:\.\d+)?$/.test(time)) continue;
-        const seconds=parseBestSeconds(time);
-        if(!Number.isFinite(seconds) || seconds<=0) continue;
-        group.count++;
-        if(!group.best || seconds<group.best.seconds) group.best={seconds,time,name:row.skater_name};
-      }
-      if(!groups.size){
-        wrap.textContent=stLang('입력된 대회 메달 기록이 없습니다.','No medal results are available for this competition.');
-        return;
-      }
-      const rows=[...groups.values()].sort((a,b)=>genderOrder(a.gender)-genderOrder(b.gender)||eventOrder(a.event)-eventOrder(b.event)||a.event.localeCompare(b.event));
-      wrap.innerHTML=`<div class="table-scroll"><table>
-        <thead><tr><th>${tr('gender')}</th><th>${stLang('종목','Event')}</th><th>${stLang('기록 입력 / 메달 행','Times entered / medal rows')}</th><th>${stLang('가장 빠른 수록 기록','Fastest recorded time')}</th><th>${stLang('선수/팀','Athlete/team')}</th></tr></thead>
-        <tbody>${rows.map(row=>`<tr><td>${genderKorean(row.gender)}</td><td>${escapeHtml(row.event)}</td><td>${row.count} / ${row.total}</td><td>${escapeHtml(row.best?.time || '—')}</td><td>${escapeHtml(row.best?.name || '—')}</td></tr>`).join('')}</tbody>
-      </table></div>`;
+      wrap.innerHTML='';
     }
 
     function sortLapRows(a,b){return Number(b.year||0)-Number(a.year||0)||String(a.competition_name).localeCompare(String(b.competition_name),'ko')||genderOrder(a.gender)-genderOrder(b.gender)||eventOrder(a.event)-eventOrder(b.event)||roundOrder(a.round)-roundOrder(b.round)||Number(a.heat||0)-Number(b.heat||0)||Number(a.lap_number||0)-Number(b.lap_number||0);}
