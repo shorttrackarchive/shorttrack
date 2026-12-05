@@ -46,7 +46,7 @@
   <link rel="stylesheet" href="archive-mobile.css?v=20261109split" />
   <link rel="stylesheet" href="archive-brand.css?v=20261109split" />
   <link rel="stylesheet" href="ui-review.css?v=20261202medals" />
-  <link rel="stylesheet" href="palettes.css?v=20261204navspacing" />
+  <link rel="stylesheet" href="palettes.css?v=20261205logo" />
   <style>.brand-mark{width:56px;height:48px;object-fit:contain}</style>
   <link rel="preload" as="script" href="archive-core.js?v=20261205relaygender" />
   <link rel="preload" as="script" href="player-badges.js?v=20261109split" />
@@ -58,6 +58,13 @@
   <link rel="preload" as="script" href="archive-media.js?v=20261109split" />
 </head>
 <body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="brand-logo-fresh-ice" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.996392 -0.140271 -0.142663 0.000000 0.071781 -0.468927 0.775917 0.238629 0.000000 0.094442 0.141150 0.087815 0.556073 0.000000 0.075376 0 0 0 1 0"/></filter>
+    <filter id="brand-logo-night-session" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.936288 -0.762800 -0.501230 0.000000 1.028568 -0.232343 -0.222191 -0.028392 0.000000 1.013611 0.688835 -0.410151 -0.196646 0.000000 0.973690 0 0 0 1 0"/></filter>
+    <filter id="brand-logo-photo-finish" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="-1.422402 1.004533 0.726585 0.000000 -0.024423 -0.163748 1.038382 -0.135611 0.000000 0.016118 -0.112404 0.967122 0.004746 0.000000 -0.014129 0 0 0 1 0"/></filter>
+  </defs>
+</svg>
   <script>
     // Apply the effective layout before visible content is parsed to prevent
     // the desktop hero from flashing briefly on mobile during startup.

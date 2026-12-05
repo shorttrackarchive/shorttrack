@@ -61,3 +61,8 @@ html[data-palette]:not([data-palette=ice-trace]) body :is(.lang-btn.active,.view
 html[data-palette]:not([data-palette=ice-trace]) body :is(button,a,input,select,summary):focus-visible{outline-color:var(--palette-accent)!important}
 html[data-palette]:not([data-palette=ice-trace]) body button:where(:not(:disabled):not(.correct):not(.wrong)){color:var(--palette-ink)!important}
 html[data-palette]:not([data-palette=ice-trace]) body :is(button.active,.primary-score-btn){background:var(--palette-accent)!important;color:var(--palette-on-accent)!important;border-color:var(--palette-accent)!important}
+
+/* Recolor the original mark while preserving its silhouette and transparency. */
+html[data-palette=fresh-ice] .brand-mark{filter:url("#brand-logo-fresh-ice")}
+html[data-palette=night-session] .brand-mark{filter:url("#brand-logo-night-session")}
+html[data-palette=photo-finish] .brand-mark{filter:url("#brand-logo-photo-finish")}
