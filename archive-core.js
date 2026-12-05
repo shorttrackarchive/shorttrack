@@ -224,6 +224,21 @@ let currentLang = 'ko';
         .replace(/&lt;\/?span[^&]*&gt;/g,'');
     }
 
+    Object.assign(I18N.en,{
+      searchSort:'Sort',sortRecent:'Newest first',sortOldest:'Oldest first',
+      sortMedal:'By medal',sortEvent:'By event',sortName:'By skater name',
+      relayOnly:'Relays only',goldOnly:'Gold only',excludeWorldsOverall:'Exclude Worlds overall',
+      exclude3000:'Exclude 3000m',helpTitle:'Terminology and data guide',
+      helpDesc:'How to read rankings and results in the archive.',
+      helpWorldsOverallTitle:'World Championships overall',
+      helpWorldsOverallText:'The Worlds overall podium is counted separately from individual distance medals by default.',
+      help3000Title:'3000m Super Final',
+      help3000Text:'World Championships 3000m Super Final results are excluded from the default ranking or shown separately.',
+      helpRelayTitle:'Relay coverage',helpScoreTitle:'Scoring',
+      helpScoreText:'Use Apply to update overall ranking weights. Comparison weights update immediately. Scores are calculated by the archive.',
+      reportThisRow:'Report an issue'
+    });
+
     function tr(key){
       return (I18N[currentLang] && I18N[currentLang][key]) || (I18N.ko && I18N.ko[key]) || key;
     }
@@ -307,7 +322,9 @@ let currentLang = 'ko';
       document.querySelectorAll('[data-i18n-placeholder]').forEach(el=>{el.setAttribute('placeholder', tr(el.dataset.i18nPlaceholder));});
       document.querySelectorAll('[data-i18n-aria-label]').forEach(el=>{el.setAttribute('aria-label', tr(el.dataset.i18nAriaLabel));});
       document.querySelectorAll('[data-mobile-filter-title]').forEach(el=>{el.textContent = tr(el.dataset.mobileFilterTitle);});
-      document.querySelectorAll('.hof-title,.hof-note,.hof-unit[data-ko],.hof-unit[data-en]').forEach(el=>{el.textContent = currentLang === 'en' ? (el.dataset.en || el.textContent) : (el.dataset.ko || el.textContent);});
+      document.querySelectorAll('[data-ko][data-en]').forEach(el=>{el.textContent = currentLang === 'en' ? (el.dataset.en || el.textContent) : (el.dataset.ko || el.textContent);});
+      document.querySelectorAll('[data-en-aria]').forEach(el=>el.setAttribute('aria-label',currentLang==='en'?el.dataset.enAria:el.dataset.koAria));
+      document.title=currentLang==='en'?'Short Track Archive – Results, Rankings and Skater Search':'Short Track Archive – 쇼트트랙 역대 기록·랭킹·선수 검색';
       localizeFanCardDefaults();
       updateLocalizedFileInput();
       refreshSelectOptionLabels();
@@ -335,6 +352,8 @@ let currentLang = 'ko';
       if(typeof stRenderRecentSearches === 'function') stRenderRecentSearches();
       if(typeof window.renderRecentPlayers === 'function') window.renderRecentPlayers();
       if(typeof refreshLoadingStatusText === 'function') refreshLoadingStatusText();
+      if(archiveCommittedSearch) renderSearchResultView();
+      window.refreshLiveDetailPanels?.();
       updatePlayerTimelineDetailsAction(document.getElementById('playerTimelineDetails')?.open);
     }
 
@@ -1547,7 +1566,7 @@ let currentLang = 'ko';
 
     function renderQualityBadges(row,indexes){
       const badges=rowQualityBadges(row,indexes);
-      const sourceLink=row.source_url?`<a class="quality-badge info" href="${escapeAttr(row.source_url)}" target="_blank" rel="noopener">출처 보기</a>`:'';
+      const sourceLink=row.source_url?`<a class="quality-badge info" href="${escapeAttr(row.source_url)}" target="_blank" rel="noopener">${stLang('출처 보기','View source')}</a>`:'';
       if(!badges.length && !sourceLink) return '';
       return `<div class="quality-badges">${badges.map(b=>`<span class="quality-badge ${b.level}">${escapeHtml(b.text)}</span>`).join('')}${sourceLink}</div>`;
     }

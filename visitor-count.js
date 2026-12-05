@@ -58,4 +58,4 @@ function registerVisit(){
 window.archiveRenderVisitors=archiveRenderVisitors;
 window.addEventListener('online',()=>{if(visitorCountsStarted)readVisitorCounts();});
 document.addEventListener('visibilitychange',()=>{if(visitorCountsStarted&&!document.hidden)readVisitorCounts();});
-document.addEventListener('click',event=>{if(event.target.closest('.lang-btn'))queueMicrotask(archiveRenderVisitors);});
+new MutationObserver(archiveRenderVisitors).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});

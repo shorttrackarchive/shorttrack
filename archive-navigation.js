@@ -118,7 +118,7 @@
 
     async function copyShorttrackLink(params){
       const ok = await copyText(buildShorttrackUrl(params));
-      alert(ok ? '링크를 복사했습니다.' : '링크 복사에 실패했습니다.');
+      alert(ok ? stLang('링크를 복사했습니다.','Link copied.') : stLang('링크 복사에 실패했습니다.','Could not copy the link.'));
     }
 
     window.copyPlayerLink = function(){

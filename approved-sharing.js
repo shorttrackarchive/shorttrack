@@ -115,4 +115,4 @@ function approvedInstallShareButtons(){
 document.addEventListener('DOMContentLoaded',approvedInstallShareButtons);
 window.addEventListener('shorttrack:data-ready',()=>{approvedInstallShareButtons();setTimeout(approvedRestoreShareState,220);});
 window.addEventListener('popstate',()=>setTimeout(approvedRestoreShareState,180));
-document.addEventListener('click',event=>{if(event.target.closest('.lang-btn'))queueMicrotask(approvedInstallShareButtons);});
+new MutationObserver(approvedInstallShareButtons).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});

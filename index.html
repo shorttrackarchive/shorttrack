@@ -9,14 +9,14 @@
   <link rel="icon" type="image/png" href="assets/short-track-archive-logo.png?v=20260811" />
   <link rel="preconnect" href="https://script.google.com" crossorigin />
   <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin />
-  <script src="visitor-count.js?v=20261101" defer></script>
+  <script src="visitor-count.js?v=20261205en" defer></script>
   <script src="archive-data.js?v=20261109split" defer></script>
   <script src="athlete-identity.js?v=20261128" defer></script>
   <script src="live-results.js?v=20261109split" defer></script>
   <script src="archive-usability.js?v=20261101d" defer></script>
   <script src="approved-features.js?v=20261128identity" defer></script>
   <script src="approved-evidence.js?v=20261201" defer></script>
-  <script src="approved-sharing.js?v=20261204relay" defer></script>
+  <script src="approved-sharing.js?v=20261205en" defer></script>
   <script src="ui-review.js?v=20261110" defer></script>
   <script>
     try{
@@ -48,13 +48,13 @@
   <link rel="stylesheet" href="ui-review.css?v=20261202medals" />
   <link rel="stylesheet" href="palettes.css?v=20261205logo" />
   <style>.brand-mark{width:56px;height:48px;object-fit:contain}</style>
-  <link rel="preload" as="script" href="archive-core.js?v=20261205relaygender" />
+  <link rel="preload" as="script" href="archive-core.js?v=20261205en" />
   <link rel="preload" as="script" href="player-badges.js?v=20261109split" />
   <link rel="preload" as="script" href="event-records.js?v=20261204countrylinks" />
   <link rel="preload" as="script" href="tier-maker.js?v=20261109split" />
   <link rel="preload" as="script" href="mobile-ui.js?v=20261109split" />
   <link rel="preload" as="script" href="archive-directories.js?v=20261109split" />
-  <link rel="preload" as="script" href="archive-navigation.js?v=20261109split" />
+  <link rel="preload" as="script" href="archive-navigation.js?v=20261205en" />
   <link rel="preload" as="script" href="archive-media.js?v=20261109split" />
 </head>
 <body>
@@ -84,7 +84,7 @@
       <img class="brand-mark" src="assets/short-track-archive-logo.png?v=20260811" width="560" height="491" alt="" decoding="async" fetchpriority="high" />
       <span class="brand-wordmark"><strong>SHORT TRACK</strong><span>ARCHIVE</span></span>
     </a>
-    <aside class="visitor-widget" aria-label="방문자 수">
+    <aside class="visitor-widget" aria-label="방문자 수" data-ko-aria="방문자 수" data-en-aria="Visitor counts">
         <div class="visitor-row"><span data-i18n="todayVisitors">오늘 방문자 수</span><strong id="todayVisitors">-</strong></div>
         <div class="visitor-row"><span data-i18n="totalVisitors">총 방문자 수</span><strong id="totalVisitors">-</strong></div>
         <small id="visitorCountStatus" role="status"></small>
@@ -101,7 +101,7 @@
     </div>
     <h1 class="sr-only" data-i18n="appTitle">Short Track Archive</h1>
     <p class="sr-only" data-i18n="appSubtitle">월드컵 · 월드투어 · 세계선수권 · 올림픽 쇼트트랙 포디움 아카이브</p>
-    <nav class="top-explorer-nav" aria-label="핵심 탐색 메뉴">
+    <nav class="top-explorer-nav" aria-label="핵심 탐색 메뉴" data-ko-aria="핵심 탐색 메뉴" data-en-aria="Main navigation">
       <a href="?section=homeFeatureSection" data-explorer-nav="homeFeatureSection" data-i18n="navHome" onclick="event.preventDefault(); scrollToSection('homeFeatureSection')">홈</a>
       <a href="?section=seasonDirectorySection" data-explorer-nav="seasonDirectorySection" data-i18n="navSeasons" onclick="event.preventDefault(); scrollToSection('seasonDirectorySection')">시즌</a>
       <a href="?section=competitionDirectorySection" data-explorer-nav="competitionDirectorySection" data-i18n="navCompetitions" onclick="event.preventDefault(); scrollToSection('competitionDirectorySection')">대회</a>
@@ -110,7 +110,7 @@
     </nav>
   </header>
 
-  <nav class="side-nav" aria-label="화면 이동 메뉴">
+  <nav class="side-nav" aria-label="화면 이동 메뉴" data-ko-aria="화면 이동 메뉴" data-en-aria="Section navigation">
     <div class="side-nav-title" data-i18n="navTitle">바로가기</div>
     <button type="button" data-i18n="navHome" onclick="scrollToSection('homeFeatureSection')">홈</button>
     <button type="button" data-i18n="navSeasons" onclick="scrollToSection('seasonDirectorySection')">시즌</button>
@@ -134,7 +134,7 @@
     <button type="button" class="nav-soon" data-i18n="navRecords" onclick="showPreparing()">각종 기록</button>
   </nav>
 
-  <nav class="mobile-bottom-nav" aria-label="모바일 하단 메뉴">
+  <nav class="mobile-bottom-nav" aria-label="모바일 하단 메뉴" data-ko-aria="모바일 하단 메뉴" data-en-aria="Mobile navigation">
     <button type="button" data-mobile-nav-target="mobileHomeSection" onclick="focusMobileSearch()"><span class="mobile-nav-icon" aria-hidden="true">Q</span><span data-i18n="bottomSearch">검색</span></button>
     <button type="button" data-mobile-nav-target="seasonDirectorySection" onclick="scrollToSection('seasonDirectorySection')"><span class="mobile-nav-icon" aria-hidden="true">S</span><span data-i18n="bottomSeason">시즌</span></button>
     <button type="button" data-mobile-nav-target="competitionDirectorySection" onclick="scrollToSection('competitionDirectorySection')"><span class="mobile-nav-icon" aria-hidden="true">C</span><span data-i18n="bottomCompetition">대회</span></button>
@@ -205,7 +205,7 @@
         <div class="mobile-search-box">
           <input id="mobileSearchInput" type="search" placeholder="선수·국가·대회 검색" data-i18n-placeholder="mobileSearchPlaceholder" />
         </div>
-        <div class="mobile-search-type-chips" aria-label="모바일 검색 유형">
+        <div class="mobile-search-type-chips" aria-label="모바일 검색 유형" data-ko-aria="모바일 검색 유형" data-en-aria="Mobile search categories">
           <button type="button" class="active" data-mobile-search-type="skater" onclick="setMobileSearchType('skater')">Skater</button>
           <button type="button" data-mobile-search-type="country" onclick="setMobileSearchType('country')">Country</button>
           <button type="button" data-mobile-search-type="competition" onclick="setMobileSearchType('competition')">Competition</button>
@@ -269,9 +269,9 @@
     </section>
     <section class="card anchor-section" id="seasonDirectorySection">
       <div class="section-title"><div><h2 data-i18n="seasonDirectoryTitle">시즌 목록</h2><span data-i18n="seasonDirectoryDesc">데이터에 존재하는 시즌만 최신순으로 정리합니다.</span></div></div>
-      <div class="archive-explorer-toolbar" aria-label="시즌 목록 필터">
-        <select id="seasonDirectorySeason" aria-label="시즌 선택"><option value="" data-i18n="filterSeason">시즌 선택</option></select>
-        <select id="seasonDirectoryType" aria-label="대회 종류 선택"><option value="" data-i18n="allTypes">전체 종류</option></select>
+      <div class="archive-explorer-toolbar" aria-label="시즌 목록 필터" data-ko-aria="시즌 목록 필터" data-en-aria="Season directory filters">
+        <select id="seasonDirectorySeason" aria-label="시즌 선택" data-ko-aria="시즌 선택" data-en-aria="Select season"><option value="" data-i18n="filterSeason">시즌 선택</option></select>
+        <select id="seasonDirectoryType" aria-label="대회 종류 선택" data-ko-aria="대회 종류 선택" data-en-aria="Select competition type"><option value="" data-i18n="allTypes">전체 종류</option></select>
         <input id="seasonDirectoryKeyword" class="wide" type="search" placeholder="시즌·대회 종류 빠른 검색" data-i18n-placeholder="seasonDirectoryKeyword" />
         <button type="button" class="sort-btn" data-i18n="resetAll" onclick="resetSeasonDirectoryFilters()">전체 초기화</button>
       </div>
@@ -281,9 +281,9 @@
 
     <section class="card anchor-section" id="competitionDirectorySection">
       <div class="section-title"><div><h2 data-i18n="competitionDirectoryTitle">대회 목록</h2><span data-i18n="competitionDirectoryDesc">시즌과 대회 종류로 기존 대회 상세 페이지를 찾습니다.</span></div></div>
-      <div class="archive-explorer-toolbar" aria-label="대회 목록 필터">
-        <select id="competitionDirectorySeason" aria-label="시즌 선택"><option value="" data-i18n="filterSeason">시즌 선택</option></select>
-        <select id="competitionDirectoryType" aria-label="대회 종류 선택"><option value="" data-i18n="allTypes">전체 종류</option></select>
+      <div class="archive-explorer-toolbar" aria-label="대회 목록 필터" data-ko-aria="대회 목록 필터" data-en-aria="Competition directory filters">
+        <select id="competitionDirectorySeason" aria-label="시즌 선택" data-ko-aria="시즌 선택" data-en-aria="Select season"><option value="" data-i18n="filterSeason">시즌 선택</option></select>
+        <select id="competitionDirectoryType" aria-label="대회 종류 선택" data-ko-aria="대회 종류 선택" data-en-aria="Select competition type"><option value="" data-i18n="allTypes">전체 종류</option></select>
         <input id="competitionDirectoryCity" class="wide" type="search" placeholder="개최 도시/국가" data-i18n-placeholder="filterCity" />
         <button type="button" class="sort-btn" data-i18n="resetAll" onclick="resetCompetitionDirectoryFilters()">전체 초기화</button>
       </div>
@@ -293,14 +293,14 @@
 
     <section class="card anchor-section" id="athleteDirectorySection">
       <div class="section-title"><div><h2 data-i18n="athleteDirectoryTitle">선수 목록</h2><span data-i18n="athleteDirectoryDesc">이름, 국가, 성별, 수록 기록 시즌으로 선수 상세 페이지를 찾습니다.</span></div></div>
-      <div class="archive-explorer-toolbar" aria-label="선수 목록 필터">
+      <div class="archive-explorer-toolbar" aria-label="선수 목록 필터" data-ko-aria="선수 목록 필터" data-en-aria="Skater directory filters">
         <input id="athleteDirectorySearch" class="wide" type="search" placeholder="선수명 빠른 검색" data-i18n-placeholder="quickSearch" />
-        <select id="athleteDirectoryCountry" aria-label="국가"><option value="" data-i18n="allCountries">전체 국가</option></select>
-        <select id="athleteDirectoryGender" aria-label="성별"><option value="" data-i18n="allGenders">전체 성별</option></select>
-        <select id="athleteDirectorySeason" aria-label="수록 기록 시즌"><option value="" data-i18n="filterActiveSeason">수록 기록 시즌</option></select>
+        <select id="athleteDirectoryCountry" aria-label="국가" data-ko-aria="국가" data-en-aria="Country"><option value="" data-i18n="allCountries">전체 국가</option></select>
+        <select id="athleteDirectoryGender" aria-label="성별" data-ko-aria="성별" data-en-aria="Gender"><option value="" data-i18n="allGenders">전체 성별</option></select>
+        <select id="athleteDirectorySeason" aria-label="수록 기록 시즌" data-ko-aria="수록 기록 시즌" data-en-aria="Recorded seasons"><option value="" data-i18n="filterActiveSeason">수록 기록 시즌</option></select>
         <button type="button" class="sort-btn" data-i18n="resetAll" onclick="resetAthleteDirectoryFilters()">전체 초기화</button>
       </div>
-      <div id="athleteDirectoryIndex" class="archive-index-row" aria-label="선수 색인"></div>
+      <div id="athleteDirectoryIndex" class="archive-index-row" aria-label="선수 색인" data-ko-aria="선수 색인" data-en-aria="Skater index"></div>
       <div id="athleteDirectorySummary" class="subnote"></div>
       <div id="athleteDirectoryWrap"><div class="empty" data-i18n="loading">데이터를 불러오는 중입니다.</div></div>
     </section>
@@ -371,26 +371,26 @@
         <button class="tab skater-mode-tab active" data-mode="individual" data-i18n="individualOnly">개인전만</button>
       </div>
 
-      <div class="ranking-filter-row" aria-label="선수별 종합 메달 성별 보기">
+      <div class="ranking-filter-row" aria-label="선수별 종합 메달 성별 보기" data-ko-aria="선수별 종합 메달 성별 보기" data-en-aria="Overall skater medals gender filter">
         <span class="ranking-filter-label" data-i18n="gender">성별</span>
         <button type="button" class="tab skater-rank-gender-tab active" data-rank-gender="all" data-i18n="all">전체</button>
         <button type="button" class="tab skater-rank-gender-tab" data-rank-gender="men" data-i18n="menShort">남</button>
         <button type="button" class="tab skater-rank-gender-tab" data-rank-gender="women" data-i18n="womenShort">녀</button>
       </div>
 
-      <div class="ranking-filter-row" aria-label="선수별 종합 메달 포함 설정">
+      <div class="ranking-filter-row" aria-label="선수별 종합 메달 포함 설정" data-ko-aria="선수별 종합 메달 포함 설정" data-en-aria="Overall skater medals inclusion settings">
         <span class="ranking-filter-label" data-i18n="includeSettings">포함 설정</span>
         <button type="button" class="tab ranking-option-tab" data-option="includeOlympicDemo" data-i18n="olympicDemo">올림픽 시범종목</button>
         <button type="button" class="tab ranking-option-tab active" data-option="includeWorldsOverall" data-i18n="worldsOverallOption">세계선수권 종합 별도 집계</button>
         <button type="button" class="tab ranking-option-tab" data-option="includeIndividual3000m">3000m</button>
       </div>
 
-      <div class="era-controls" aria-label="선수별 종합 순위 시즌 선택">
+      <div class="era-controls" aria-label="선수별 종합 순위 시즌 선택" data-ko-aria="선수별 종합 순위 시즌 선택" data-en-aria="Overall skater ranking season selection">
         <span class="ranking-filter-label" data-i18n="season">시즌</span>
         <select id="skaterSeasonFilter"><option value="" data-i18n="allSeasons">전체 시즌</option></select>
       </div>
 
-      <div class="era-controls" aria-label="선수별 종합 순위 시대 선택">
+      <div class="era-controls" aria-label="선수별 종합 순위 시대 선택" data-ko-aria="선수별 종합 순위 시대 선택" data-en-aria="Overall skater ranking era selection">
         <span class="ranking-filter-label" data-i18n="eraRange">시즌</span>
         <select id="skaterEraStart"><option value="" data-i18n="eraStartAll">전체 시즌 시작</option></select>
         <span>~</span>
@@ -437,24 +437,24 @@
 
     <section class="card anchor-section" id="compareSection">
       <div class="section-title"><div><h2 data-i18n="compareTitle">선수 비교</h2><span data-i18n="compareDesc">두 선수를 선택해 개인전 성적만 기준으로 점수와 종목별 성과를 비교합니다.</span></div></div>
-      <div class="ranking-filter-row" aria-label="선수 비교 성별 보기">
+      <div class="ranking-filter-row" aria-label="선수 비교 성별 보기" data-ko-aria="선수 비교 성별 보기" data-en-aria="Skater comparison gender filter">
         <span class="ranking-filter-label" data-i18n="gender">성별</span>
         <button type="button" class="tab compare-gender-tab active" data-compare-gender="all" data-i18n="all">전체</button>
         <button type="button" class="tab compare-gender-tab" data-compare-gender="women" data-i18n="women">여자</button>
         <button type="button" class="tab compare-gender-tab" data-compare-gender="men" data-i18n="men">남자</button>
       </div>
 
-      <div class="era-controls" aria-label="선수 비교 시즌 선택">
+      <div class="era-controls" aria-label="선수 비교 시즌 선택" data-ko-aria="선수 비교 시즌 선택" data-en-aria="Skater comparison season selection">
         <span class="ranking-filter-label" data-i18n="season">시즌</span>
         <select id="compareSeasonFilter"><option value="" data-i18n="allSeasons">전체 시즌</option></select>
       </div>
-      <div class="era-controls" aria-label="선수 비교 시대 선택">
+      <div class="era-controls" aria-label="선수 비교 시대 선택" data-ko-aria="선수 비교 시대 선택" data-en-aria="Skater comparison era selection">
         <span class="ranking-filter-label" data-i18n="eraRange">시즌</span>
         <select id="compareEraStart"><option value="" data-i18n="eraStartAll">전체 시즌 시작</option></select>
         <span>~</span>
         <select id="compareEraEnd"><option value="" data-i18n="eraEndAll">전체 시즌 끝</option></select>
       </div>
-      <div class="ranking-filter-row" aria-label="선수 비교 포함 설정">
+      <div class="ranking-filter-row" aria-label="선수 비교 포함 설정" data-ko-aria="선수 비교 포함 설정" data-en-aria="Skater comparison inclusion settings">
         <span class="ranking-filter-label" data-i18n="includeSettings">포함 설정</span>
         <button type="button" class="tab compare-option-tab active" data-compare-option="includeWorldsOverall" data-i18n="compareIncludeWorldsOverall">세계선수권 종합 포함</button>
       </div>
@@ -490,18 +490,18 @@
 
     <section class="card anchor-section" id="countryRankingSection">
       <div class="section-title"><div><h2 data-i18n="countryRankTitle">국가별 메달 순위</h2><span data-i18n="countryRankDesc">medals 시트 기준입니다. 계주가 선수 수만큼 중복 집계되지 않습니다. 상위 20개 국가까지만 표시합니다.</span></div></div>
-      <div class="tabs" aria-label="국가별 메달 순위 대회 구분">
+      <div class="tabs" aria-label="국가별 메달 순위 대회 구분" data-ko-aria="국가별 메달 순위 대회 구분" data-en-aria="Country medal ranking competition category">
         <button type="button" class="tab country-ranking-tab active" data-country-group="all" data-i18n="all">전체</button>
         <button type="button" class="tab country-ranking-tab" data-country-group="olympics" data-i18n="olympics">올림픽</button>
         <button type="button" class="tab country-ranking-tab" data-country-group="worlds" data-i18n="worlds">세계선수권</button>
         <button type="button" class="tab country-ranking-tab" data-country-group="worldcup" data-i18n="worldcupTour">월드컵 및 월드투어</button>
       </div>
 
-      <div class="era-controls" aria-label="국가별 메달 순위 시즌 선택">
+      <div class="era-controls" aria-label="국가별 메달 순위 시즌 선택" data-ko-aria="국가별 메달 순위 시즌 선택" data-en-aria="Country medal ranking season selection">
         <span class="ranking-filter-label" data-i18n="season">시즌</span>
         <select id="countrySeasonFilter"><option value="" data-i18n="allSeasons">전체 시즌</option></select>
       </div>
-      <div class="era-controls" aria-label="국가별 메달 순위 시대 선택">
+      <div class="era-controls" aria-label="국가별 메달 순위 시대 선택" data-ko-aria="국가별 메달 순위 시대 선택" data-en-aria="Country medal ranking era selection">
         <span class="ranking-filter-label" data-i18n="eraRange">시즌</span>
         <select id="countryEraStart"><option value="" data-i18n="eraStartAll">전체 시즌 시작</option></select>
         <span>~</span>
@@ -512,7 +512,7 @@
 
     <section class="card anchor-section" id="eventRankingSection">
       <div class="section-title"><div><h2 data-i18n="eventRankTitle">종목별 선수 순위</h2><span data-i18n="eventRankDesc">종목별 점수 기준으로 산정합니다. 개인 종목은 선수별, 계주 종목은 국가별로 순위를 매깁니다. 초기 화면은 500m 순위입니다.</span></div></div>
-      <div class="tabs" aria-label="종목별 순위 종목">
+      <div class="tabs" aria-label="종목별 순위 종목" data-ko-aria="종목별 순위 종목" data-en-aria="Event ranking event">
         <button type="button" class="tab event-ranking-tab active" data-event-rank="500" data-i18n="event500">500</button>
         <button type="button" class="tab event-ranking-tab" data-event-rank="1000" data-i18n="event1000">1000</button>
         <button type="button" class="tab event-ranking-tab" data-event-rank="1500" data-i18n="event1500">1500</button>
@@ -527,24 +527,24 @@
           <button type="button" class="tab" data-relay-group="skater" data-i18n="relayBySkater" aria-pressed="false">선수별</button>
         </span>
       </div>
-      <div class="era-controls" aria-label="종목별 선수 순위 시즌 선택">
+      <div class="era-controls" aria-label="종목별 선수 순위 시즌 선택" data-ko-aria="종목별 선수 순위 시즌 선택" data-en-aria="Event skater ranking season selection">
         <span class="ranking-filter-label" data-i18n="season">시즌</span>
         <select id="eventSeasonFilter"><option value="" data-i18n="allSeasons">전체 시즌</option></select>
       </div>
-      <div class="era-controls" aria-label="종목별 선수 순위 시대 선택">
+      <div class="era-controls" aria-label="종목별 선수 순위 시대 선택" data-ko-aria="종목별 선수 순위 시대 선택" data-en-aria="Event skater ranking era selection">
         <span class="ranking-filter-label" data-i18n="eraRange">시즌</span>
         <select id="eventEraStart"><option value="" data-i18n="eraStartAll">전체 시즌 시작</option></select>
         <span>~</span>
         <select id="eventEraEnd"><option value="" data-i18n="eraEndAll">전체 시즌 끝</option></select>
       </div>
-      <div class="ranking-filter-row" aria-label="종목별 순위 성별 보기">
+      <div class="ranking-filter-row" aria-label="종목별 순위 성별 보기" data-ko-aria="종목별 순위 성별 보기" data-en-aria="Event ranking gender filter">
         <span class="ranking-filter-label" data-i18n="gender">성별</span>
         <button type="button" class="tab event-rank-gender-tab active" data-event-rank-gender="all" data-i18n="all">전체</button>
         <button type="button" class="tab event-rank-gender-tab" data-event-rank-gender="men" data-i18n="men">남자</button>
         <button type="button" class="tab event-rank-gender-tab" data-event-rank-gender="women" data-i18n="women">여자</button>
       </div>
 
-      <div class="ranking-filter-row" aria-label="종목별 순위 포함 설정">
+      <div class="ranking-filter-row" aria-label="종목별 순위 포함 설정" data-ko-aria="종목별 순위 포함 설정" data-en-aria="Event ranking inclusion settings">
         <span class="ranking-filter-label" data-i18n="includeSettings">포함 설정</span>
         <button type="button" class="tab event-ranking-option-tab" data-event-option="includeOlympicDemo" data-i18n="includeOlympicDemo">올림픽 시범종목 포함</button>
         <button type="button" class="tab event-ranking-option-tab active" data-event-option="excludeOlympicDemo" data-i18n="excludeOlympicDemo">올림픽 시범종목 제외</button>
@@ -923,14 +923,14 @@
               <div class="fan-card-name" id="fanCardPreviewName">Short Track</div>
               <div class="fan-card-comment" id="fanCardPreviewComment">Fan-made short track card</div>
               <div class="fan-card-stats" id="fanCardPreviewStats">
-                <div class="fan-card-stat"><span class="stat-name">체력</span><span class="stat-score">100</span></div>
-                <div class="fan-card-stat"><span class="stat-name">스피드</span><span class="stat-score">100</span></div>
-                <div class="fan-card-stat"><span class="stat-name">스타트</span><span class="stat-score">100</span></div>
-                <div class="fan-card-stat"><span class="stat-name">몸싸움</span><span class="stat-score">100</span></div>
-                <div class="fan-card-stat"><span class="stat-name">아웃코스</span><span class="stat-score">100</span></div>
-                <div class="fan-card-stat"><span class="stat-name">인코스</span><span class="stat-score">100</span></div>
-                <div class="fan-card-stat"><span class="stat-name">경기운영</span><span class="stat-score">100</span></div>
-                <div class="fan-card-stat"><span class="stat-name">코스마킹</span><span class="stat-score">100</span></div>
+                <div class="fan-card-stat"><span class="stat-name" data-ko="체력" data-en="Stamina">체력</span><span class="stat-score">100</span></div>
+                <div class="fan-card-stat"><span class="stat-name" data-ko="스피드" data-en="Speed">스피드</span><span class="stat-score">100</span></div>
+                <div class="fan-card-stat"><span class="stat-name" data-ko="스타트" data-en="Start">스타트</span><span class="stat-score">100</span></div>
+                <div class="fan-card-stat"><span class="stat-name" data-ko="몸싸움" data-en="Contact">몸싸움</span><span class="stat-score">100</span></div>
+                <div class="fan-card-stat"><span class="stat-name" data-ko="아웃코스" data-en="Outside passing">아웃코스</span><span class="stat-score">100</span></div>
+                <div class="fan-card-stat"><span class="stat-name" data-ko="인코스" data-en="Inside passing">인코스</span><span class="stat-score">100</span></div>
+                <div class="fan-card-stat"><span class="stat-name" data-ko="경기운영" data-en="Race tactics">경기운영</span><span class="stat-score">100</span></div>
+                <div class="fan-card-stat"><span class="stat-name" data-ko="코스마킹" data-en="Track positioning">코스마킹</span><span class="stat-score">100</span></div>
               </div>
               <div class="fan-card-footer" data-i18n="fanMadeFooter">FAN-MADE · NOT OFFICIAL</div>
             </div>
@@ -988,7 +988,7 @@
         <div class="tier-pool">
           <div class="tier-pool-title">
             <span data-i18n="tierPoolTitle">선수 목록</span>
-            <small id="tierPoolCount">0명</small>
+            <small id="tierPoolCount" data-ko="0명" data-en="0 skaters">0명</small>
           </div>
           <div id="tierPool" class="tier-card-list" ondragover="tierDragOver(event)" ondragleave="tierDragLeave(event)" ondrop="tierDropToPool(event)">
             <div class="tier-empty" data-i18n="tierPoolEmpty">데이터를 불러온 뒤 표시됩니다.</div>
@@ -1178,7 +1178,7 @@
           </div>
           <div>
             <label for="recordEventFilter" data-i18n="event">종목</label>
-            <select id="recordEventFilter" onchange="renderEventRecords()"><option value="Women 500 m">여자 500m</option></select>
+            <select id="recordEventFilter" onchange="renderEventRecords()"><option value="Women 500 m" data-ko="여자 500m" data-en="Women's 500m">여자 500m</option></select>
           </div>
           <div>
             <label for="recordCompetitionFilter" data-i18n="competitionType">대회 구분</label>
@@ -1232,7 +1232,7 @@
 
     <section class="card anchor-section" id="lapRankingSection">
       <div class="section-title"><div><h2 data-i18n="navLapRank">랩타임 순위</h2><span data-i18n="lapRankDesc">ISU Results의 lap time / split time(rank)를 기준으로 빠른 랩만 모아 보여 줍니다.</span></div></div>
-      <div class="notice" data-i18n-html="lapRankNotice">여자 개인전·여자 계주는 <strong>8.59초 이하</strong>, 남자 개인전·남자 계주는 <strong>8.19초 이하</strong>를 기준으로 표시합니다. <strong>Women 3000 m Relay</strong>, <strong>Men 5000 m Relay</strong>, <strong>Mixed Team Relay</strong>도 랩타임 순위에 포함합니다. 계주 랩타임은 누락이 많습니다.</div>
+      <div class="notice" data-i18n-html="lapRankNotice">여자 개인전·여자 계주는 <strong>8.59초 이하</strong>, 남자 개인전·남자 계주는 <strong data-ko="8.19초 이하" data-en="8.19 s or faster">8.19초 이하</strong>를 기준으로 표시합니다. <strong>Women 3000 m Relay</strong>, <strong>Men 5000 m Relay</strong>, <strong>Mixed Team Relay</strong>도 랩타임 순위에 포함합니다. 계주 랩타임은 누락이 많습니다.</div>
       <div class="lap-ranking-controls">
         <div class="lap-ranking-grid">
           <div>
@@ -1300,7 +1300,7 @@
 
   </main>
 
-<script src="archive-core.js?v=20261205relaygender"></script>
+<script src="archive-core.js?v=20261205en"></script>
 
 
 
@@ -1319,7 +1319,7 @@
 
 <script src="archive-directories.js?v=20261109split"></script>
 
-<script src="archive-navigation.js?v=20261109split"></script>
+<script src="archive-navigation.js?v=20261205en"></script>
 
 <script src="archive-media.js?v=20261109split"></script>
 
