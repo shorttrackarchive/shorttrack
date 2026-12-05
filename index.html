@@ -57,7 +57,8 @@
   <link rel="preload" as="script" href="archive-navigation.js?v=20261205en" />
   <link rel="preload" as="script" href="archive-media.js?v=20261109split" />
   <style>
-    .competition-podiums{display:grid;gap:14px;max-width:650px}
+    .competition-podiums{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:14px;max-width:650px}
+    @media(min-width:900px){body:not(.st-view-mobile) .competition-podiums{grid-template-columns:repeat(2,minmax(0,1fr));max-width:1314px}}
     .competition-podiums .competition-podium{display:table;width:100%;min-width:0;white-space:normal;table-layout:auto}
     .competition-podium caption{text-align:left;font-weight:750;padding:6px 8px;color:var(--text-primary,var(--text))}
     .competition-podium th,.competition-podium td{padding:6px 8px;line-height:1.3}
