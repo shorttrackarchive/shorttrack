@@ -20,6 +20,11 @@ html[data-palette=photo-finish]{
   --palette-bg:#fafaf8;--palette-ink:#191919;--palette-accent:#c53046;--palette-secondary:#53758c;--palette-highlight:#dde2e6;
   --palette-surface:#fff;--palette-soft:#edf0f2;--palette-muted:#555e65;--palette-border:#a7afb5;--palette-on-accent:#fff;--palette-strong:#191919;--palette-on-strong:#fff;
 }
+html[data-palette=christmas]{
+  --palette-link:#9f253d;
+  --palette-bg:#f7f3e9;--palette-ink:#14352b;--palette-accent:#9f253d;--palette-secondary:#24624a;--palette-highlight:#d6a653;
+  --palette-surface:#fff;--palette-soft:#eaf1e8;--palette-muted:#495c50;--palette-border:#a8b9ab;--palette-on-accent:#fff;--palette-strong:#14352b;--palette-on-strong:#fff;
+}
 html[data-palette]:not([data-palette=ice-trace]),html[data-palette]:not([data-palette=ice-trace]) body{
   --bg:var(--palette-bg)!important;--card:var(--palette-surface)!important;--text:var(--palette-ink)!important;--muted:var(--palette-muted)!important;--line:var(--palette-border)!important;--primary:var(--palette-link)!important;
   --text-primary:var(--palette-ink)!important;--text-secondary:var(--palette-muted)!important;--surface:var(--palette-soft)!important;--surface-strong:var(--palette-surface)!important;--border:var(--palette-border)!important;
@@ -32,6 +37,20 @@ html[data-palette]:not([data-palette=ice-trace]) body.st-view-desktop .top-explo
 .palette-picker button{width:32px;height:32px;display:grid;place-items:center;padding:0;border:1px solid transparent;border-radius:4px;background:transparent;cursor:pointer}
 .palette-picker button[aria-pressed=true]{border-color:var(--palette-ink)}
 .palette-picker span{width:16px;height:16px;border-radius:50%;border:1px solid #0003}
+.palette-picker .palette-snow-toggle[hidden]{display:none}
+.palette-snow-toggle{font-size:18px}
+.palette-snow{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:10}
+.palette-snow i{
+  position:absolute;top:-10px;left:var(--x);width:var(--size);height:var(--size);
+  border-radius:50%;background:#fff;box-shadow:0 0 0 1px #52726360;opacity:.6;
+  animation:palette-snow-fall var(--duration) linear var(--delay) infinite;
+}
+@keyframes palette-snow-fall{
+  to{transform:translate(22px,calc(100vh + 20px))}
+}
+@media (prefers-reduced-motion:reduce){
+  .palette-snow,.palette-picker .palette-snow-toggle{display:none}
+}
 body.ui-review.st-view-desktop header{grid-template-columns:220px minmax(0,1fr) auto auto}
 body.st-view-mobile header .palette-picker{flex:0 0 100%;justify-content:flex-end}
 body.ui-review.st-view-mobile header{flex-wrap:wrap!important;row-gap:0!important}

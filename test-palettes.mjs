@@ -6,7 +6,7 @@ new vm.Script(js);
 const declarations=js.slice(js.indexOf('const palettes='),js.indexOf('const valid='));
 const context=vm.createContext({});
 vm.runInContext(declarations+'globalThis.items=palettes',context);
-assert.equal(context.items.length,4);
+assert.equal(context.items.length,5);
 const names=new Set();
 for(const palette of context.items){
   assert.equal(palette.colors.length,5);
@@ -16,7 +16,7 @@ for(const palette of context.items){
 }
 function luminance(hex){if(hex.length===4)hex='#'+[...hex.slice(1)].map(c=>c+c).join('');return hex.match(/[a-f\d]{2}/gi).map(c=>parseInt(c,16)/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4).reduce((sum,x,i)=>sum+x*[.2126,.7152,.0722][i],0);}
 function contrast(a,b){const x=luminance(a),y=luminance(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05);}
-for(const id of ['fresh-ice','night-session','photo-finish']){
+for(const id of ['fresh-ice','night-session','photo-finish','christmas']){
   const block=css.match(new RegExp(`html\\[data-palette=${id}\\]\\{([^}]+)\\}`))[1];
   const values=Object.fromEntries([...block.matchAll(/--palette-([\w-]+):(#\w+)/g)].map(m=>[m[1],m[2]]));
   for(const [fg,bg] of [['ink','bg'],['ink','surface'],['muted','surface'],['muted','soft'],['on-accent','accent'],['link','bg']])assert.ok(contrast(values[fg],values[bg])>=4.5,`${id}: ${fg}/${bg} must meet 4.5:1`);
@@ -25,4 +25,9 @@ assert.match(js,/bridge\.disabled=id==='ice-trace'/);
 assert.match(js,/localStorage\.setItem\(storageKey,saved\)/);
 assert.match(js,/saved=palette\.id;apply\(saved\)/);
 assert.doesNotMatch(js,/paletteDialog/);
-console.log('PASS: four five-color palettes, contrast, original-style isolation and instant persistence');
+const html=fs.readFileSync('index.html','utf8');
+assert.match(html,/'photo-finish','christmas'\]\.includes\(palette\)/);
+assert.match(js,/if\(!active\|\|!snowEnabled\)\{snow\?\.remove\(\)/);
+assert.match(css,/\.palette-snow\{[^}]*pointer-events:none/);
+assert.match(css,/prefers-reduced-motion:reduce[\s\S]*\.palette-snow[^}]*display:none/);
+console.log('PASS: five palettes, contrast, persistence, snowfall isolation and reduced motion');

@@ -5,7 +5,8 @@
     {id:'ice-trace',name:'Ice Trace',colors:['#DDEAE6','#20253D','#3451FF','#AAA8FF','#7DE2C3']},
     {id:'fresh-ice',name:'Fresh Ice',colors:['#F5F9FC','#25313C','#087EA4','#B8E4DA','#C5C3EC']},
     {id:'night-session',name:'Night Session',colors:['#171C22','#EDF2F5','#73E2C1','#B5ADFF','#80B4D4']},
-    {id:'photo-finish',name:'Photo Finish',colors:['#FAFAF8','#191919','#C53046','#53758C','#DDE2E6']}
+    {id:'photo-finish',name:'Photo Finish',colors:['#FAFAF8','#191919','#C53046','#53758C','#DDE2E6']},
+    {id:'christmas',name:'Christmas',ko:'\uD06C\uB9AC\uC2A4\uB9C8\uC2A4',colors:['#F7F3E9','#14352B','#9F253D','#24624A','#D6A653']}
   ];
   const valid=id=>palettes.some(p=>p.id===id);
   const en=()=>document.documentElement.lang==='en';
@@ -79,14 +80,40 @@
     buildColorBridge();apply(saved);
     const picker=document.createElement('div');
     picker.className='palette-picker';picker.setAttribute('role','group');
+    const snowToggle=document.createElement('button');
+    snowToggle.type='button';snowToggle.className='palette-snow-toggle';
+    snowToggle.textContent='\u2744';
+    let snow, snowEnabled=true;
+    function updateSnow(){
+      const active=saved==='christmas';
+      snowToggle.hidden=!active;
+      snowToggle.title=label('\uB208 \uD6A8\uACFC','Snowfall');
+      snowToggle.setAttribute('aria-label',snowToggle.title);
+      snowToggle.setAttribute('aria-pressed',String(snowEnabled));
+      if(!active||!snowEnabled){snow?.remove();snow=null;return;}
+      if(snow)return;
+      snow=document.createElement('div');snow.className='palette-snow';snow.setAttribute('aria-hidden','true');
+      for(let i=0;i<20;i++){
+        const flake=document.createElement('i');
+        flake.style.cssText=`--x:${(i*37+5)%100}%;--size:${3+i%4}px;--duration:${10+i%7}s;--delay:-${(i*13)%17}s`;
+        snow.append(flake);
+      }
+      document.body.append(snow);
+    }
+    snowToggle.onclick=()=>{snowEnabled=!snowEnabled;updateSnow();};
     function update(){
       picker.setAttribute('aria-label',label('색상 테마','Color theme'));
-      for(const button of picker.children)button.setAttribute('aria-pressed',String(button.dataset.paletteChoice===saved));
+      for(const button of picker.querySelectorAll('[data-palette-choice]')){
+        const palette=palettes.find(p=>p.id===button.dataset.paletteChoice);
+        button.title=label(palette.ko||palette.name,palette.name);
+        button.setAttribute('aria-label',button.title);
+        button.setAttribute('aria-pressed',String(palette.id===saved));
+      }
+      updateSnow();
     }
     for(const palette of palettes){
       const button=document.createElement('button');
       button.type='button';button.dataset.paletteChoice=palette.id;
-      button.title=palette.name;button.setAttribute('aria-label',palette.name);
       const swatch=document.createElement('span');
       swatch.style.backgroundColor=palette.colors[2];swatch.setAttribute('aria-hidden','true');
       button.append(swatch);picker.append(button);
@@ -95,6 +122,7 @@
         try{localStorage.setItem(storageKey,saved);}catch(_storageError){}
       };
     }
+    picker.append(snowToggle);
     document.querySelector('.language-toggle').after(picker);update();
     new MutationObserver(update).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
     window.addEventListener('storage',event=>{
