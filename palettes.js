@@ -95,7 +95,7 @@
       snow=document.createElement('div');snow.className='palette-snow';snow.setAttribute('aria-hidden','true');
       for(let i=0;i<20;i++){
         const flake=document.createElement('i');
-        flake.style.cssText=`--x:${(i*37+5)%100}%;--size:${3+i%4}px;--duration:${10+i%7}s;--delay:-${(i*13)%17}s`;
+        flake.style.cssText=`--x:${(i*37+5)%100}%;--size:${4+i%5}px;--duration:${10+i%7}s;--delay:-${(i*13)%17}s`;
         snow.append(flake);
       }
       document.body.append(snow);

@@ -42,7 +42,7 @@ html[data-palette]:not([data-palette=ice-trace]) body.st-view-desktop .top-explo
 .palette-snow{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:10}
 .palette-snow i{
   position:absolute;top:-10px;left:var(--x);width:var(--size);height:var(--size);
-  border-radius:50%;background:#fff;box-shadow:0 0 0 1px #52726360;opacity:.6;
+  border-radius:50%;background:#fff;box-shadow:0 0 0 1px #32675b,0 1px 3px #06442e44;opacity:.88;
   animation:palette-snow-fall var(--duration) linear var(--delay) infinite;
 }
 @keyframes palette-snow-fall{
