@@ -1,6 +1,7 @@
 /* Tier maker 1차 구현 */
 (function(){
-  const DEFAULT_TIER_LABELS = ['S','A','B','C','D','보류'];
+  const holdTierLabel = () => currentLang === 'en' ? 'Hold' : '\uBCF4\uB958';
+  const defaultTierLabels = () => ['S','A','B','C','D',holdTierLabel()];
   let tierMakerInitialized = false;
   let tierSkaters = [];
   let tierAssignments = {};
@@ -90,11 +91,12 @@
 
     if(force || !tierMakerInitialized){
       tierSkaters = tierBuildSkaters();
-      DEFAULT_TIER_LABELS.forEach(label => {
+      const labels = defaultTierLabels();
+      labels.forEach(label => {
         if(!tierAssignments[label]) tierAssignments[label] = [];
       });
 
-      board.innerHTML = DEFAULT_TIER_LABELS.map(label => `<div class="tier-row" data-tier="${tierEscape(label)}">
+      board.innerHTML = labels.map(label => `<div class="tier-row" data-tier="${tierEscape(label)}">
         <div class="tier-label" contenteditable="true" oninput="syncTierLabels()">${tierEscape(label)}</div>
         <div class="tier-dropzone" data-tier="${tierEscape(label)}" ondragover="tierDragOver(event)" ondragleave="tierDragLeave(event)" ondrop="tierDropToTier(event)"></div>
       </div>`).join('');
@@ -234,7 +236,7 @@
     if(!athlete) return false;
     const assigned=Object.values(tierAssignments).some(list=>list.includes(name));
     if(!assigned){
-      const hold=document.querySelector('#tierBoard .tier-row:last-child .tier-label')?.textContent.trim()||DEFAULT_TIER_LABELS[DEFAULT_TIER_LABELS.length-1];
+      const hold=document.querySelector('#tierBoard .tier-row:last-child .tier-label')?.textContent.trim()||holdTierLabel();
       tierAssignments[hold]=tierAssignments[hold]||[];
       tierAssignments[hold].push(name);
     }
@@ -244,7 +246,7 @@
   window.resetTierMaker = function(){
     if(!confirm(tr('tierResetConfirm'))) return;
     tierAssignments = {};
-    DEFAULT_TIER_LABELS.forEach(label => tierAssignments[label] = []);
+    defaultTierLabels().forEach(label => tierAssignments[label] = []);
     tierMakerInitialized = false;
     const text = document.getElementById('tierCopyText');
     if(text) text.value = '';

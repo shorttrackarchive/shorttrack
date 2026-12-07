@@ -5042,8 +5042,8 @@ let currentLang = 'ko';
       const seasons=[...new Set(rows.map(r=>String(r.season||'').trim()).filter(Boolean))].sort().reverse();
       const events=[...new Set(rows.map(r=>normalizeLapEvent(r.event)).filter(Boolean))]
         .sort((a,b)=>lapEventOrder(a)-lapEventOrder(b)||eventOrder(a)-eventOrder(b)||a.localeCompare(b));
-      seasonSel.innerHTML=`<option value="all">${escapeHtml(tr('allSeasons'))}</option>`+seasons.map(s=>`<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
-      eventSel.innerHTML=`<option value="all">${escapeHtml(tr('allEvents'))}</option>`+events.map(e=>`<option value="${escapeHtml(e)}">${escapeHtml(e)}</option>`).join('');
+      seasonSel.innerHTML=`<option value="all" data-i18n="allSeasons">${escapeHtml(tr('allSeasons'))}</option>`+seasons.map(s=>`<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
+      eventSel.innerHTML=`<option value="all" data-i18n="allEvents">${escapeHtml(tr('allEvents'))}</option>`+events.map(e=>`<option value="${escapeHtml(e)}">${escapeHtml(e)}</option>`).join('');
       seasonSel.value=seasons.includes(oldSeason)?oldSeason:'all';
       eventSel.value=events.includes(oldEvent)?oldEvent:'all';
       seasonSel.disabled=false;

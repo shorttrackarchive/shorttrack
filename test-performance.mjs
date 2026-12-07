@@ -51,6 +51,25 @@ assert.equal(lapPrepared,1,'Cold-start lap filters must be populated before Load
 assert.equal(lapRendered,false,'Cold-start lap preparation must not render results');
 console.log('PASS: cold-start record/lap filters prepare options without showing results; loaded results refresh');
 
+const recordOptionCode=html.slice(html.indexOf('function recordEventLabel'),html.indexOf('function recordEventsForGender'));
+const langContext=vm.createContext({currentLang:'en',recordEscape:String});
+vm.runInContext(recordOptionCode,langContext);
+const englishOption=vm.runInContext('recordEventOption("Women 500 m")',langContext);
+assert.match(englishOption,/value="Women 500 m"[^>]*data-ko="[^"]+" data-en="Women 500 m">Women 500 m<\/option>/);
+langContext.currentLang='ko';
+const koreanOption=vm.runInContext('recordEventOption("Women 500 m")',langContext);
+assert.match(koreanOption,/data-en="Women 500 m">[^<]+<\/option>/);
+assert.notEqual(englishOption,koreanOption);
+assert.match(html,/seasonSel\.innerHTML\s*=\s*`<option value="all" data-i18n="allSeasons"[^\n]+escapeHtml/);
+assert.match(html,/seasonSel\.innerHTML\s*=\s*`<option value="all" data-i18n="allSeasons"[^\n]+recordEscape/);
+assert.match(html,/eventSel\.innerHTML=`<option value="all" data-i18n="allEvents"/);
+const tierDefaults=html.slice(html.indexOf('const holdTierLabel'),html.indexOf('let tierMakerInitialized'));
+vm.runInContext(tierDefaults,langContext);
+assert.notEqual(vm.runInContext('defaultTierLabels().at(-1)',langContext),'Hold');
+langContext.currentLang='en';
+assert.equal(vm.runInContext('defaultTierLabels().at(-1)',langContext),'Hold');
+console.log('PASS: record/lap filter labels remain translatable and tier defaults follow the current language');
+
 const core=fs.readFileSync('archive-core.js','utf8');
 const relayContext=vm.createContext({eventRankingEvent:'500',eventRankingGender:'all',isRelayEvent:event=>/relay|계주/i.test(event)});
 vm.runInContext(core.slice(core.indexOf('function isEventRankingRelay'),core.indexOf('function updateEventGenderTabs')),relayContext);

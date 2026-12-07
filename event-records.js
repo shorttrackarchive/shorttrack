@@ -105,8 +105,8 @@
     return /Relay/i.test(String(event || ''));
   }
 
-  function recordEventLabel(event){
-    if(currentLang === 'en') return event || '';
+  function recordEventLabel(event, lang=currentLang){
+    if(lang === 'en') return event || '';
     return {
       'Women 500 m':'여자 500m',
       'Men 500 m':'남자 500m',
@@ -118,6 +118,10 @@
       'Women 3000 m Relay':'여자계주',
       'Men 5000 m Relay':'남자계주'
     }[event] || event || '';
+  }
+
+  function recordEventOption(event){
+    return `<option value="${recordEscape(event)}" data-ko="${recordEscape(recordEventLabel(event,'ko'))}" data-en="${recordEscape(event)}">${recordEscape(recordEventLabel(event))}</option>`;
   }
 
   function recordEventsForGender(gender, rows){
@@ -170,7 +174,7 @@
     const eventSel = document.getElementById('recordEventFilter');
     if(!eventSel) return;
     const events = recordEventsForGender(gender, eventRecordRows);
-    eventSel.innerHTML = events.map(e => `<option value="${recordEscape(e)}">${recordEscape(recordEventLabel(e))}</option>`).join('');
+    eventSel.innerHTML = events.map(recordEventOption).join('');
     eventSel.value = defaultRecordEventForGender(gender, eventRecordRows);
   };
 
@@ -374,13 +378,13 @@
     const preferredGender = ['Women','Men','Mixed'].includes(genderSel?.value) ? genderSel.value : 'Women';
 
     const seasons = [...new Set(rows.map(r => r.season).filter(Boolean))].sort().reverse();
-    seasonSel.innerHTML = `<option value="all">${recordEscape(tr('allSeasons'))}</option>` + seasons.map(s => `<option value="${recordEscape(s)}">${recordEscape(s)}</option>`).join('');
+    seasonSel.innerHTML = `<option value="all" data-i18n="allSeasons">${recordEscape(tr('allSeasons'))}</option>` + seasons.map(s => `<option value="${recordEscape(s)}">${recordEscape(s)}</option>`).join('');
     seasonSel.value = seasons.includes(oldSeason) ? oldSeason : 'all';
 
     if(genderSel) genderSel.value = preferredGender;
 
     const events = recordEventsForGender(preferredGender, rows);
-    eventSel.innerHTML = events.map(e => `<option value="${recordEscape(e)}">${recordEscape(recordEventLabel(e))}</option>`).join('');
+    eventSel.innerHTML = events.map(recordEventOption).join('');
     eventSel.value = events.includes(oldEvent)
       ? oldEvent
       : defaultRecordEventForGender(preferredGender, rows);
