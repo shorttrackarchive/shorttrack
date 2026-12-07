@@ -93,6 +93,10 @@ html[data-palette=christmas] body > header{
 html[data-palette=christmas] body > header :is(.brand-wordmark,.top-explorer-nav a,.palette-snow-toggle){
   color:var(--palette-on-strong)!important;
 }
+html[data-palette=christmas] body > header .top-explorer-nav a{
+  background:var(--palette-strong)!important;
+  border-color:var(--palette-border)!important;
+}
 html[data-palette=christmas] body > header :is(.brand-wordmark span,.visitor-widget strong){
   color:var(--palette-highlight)!important;
 }
