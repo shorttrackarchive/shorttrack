@@ -6,7 +6,7 @@
     {id:'fresh-ice',name:'Fresh Ice',colors:['#F5F9FC','#25313C','#087EA4','#B8E4DA','#C5C3EC']},
     {id:'night-session',name:'Night Session',colors:['#171C22','#EDF2F5','#73E2C1','#B5ADFF','#80B4D4']},
     {id:'photo-finish',name:'Photo Finish',colors:['#FAFAF8','#191919','#C53046','#53758C','#DDE2E6']},
-    {id:'christmas',name:'Christmas',ko:'\uD06C\uB9AC\uC2A4\uB9C8\uC2A4',colors:['#F7F3E9','#14352B','#9F253D','#24624A','#D6A653']}
+    {id:'christmas',name:'Christmas',ko:'\uD06C\uB9AC\uC2A4\uB9C8\uC2A4',colors:['#EEF6EB','#102F21','#BD002E','#146544','#FFCE62']}
   ];
   const valid=id=>palettes.some(p=>p.id===id);
   const en=()=>document.documentElement.lang==='en';

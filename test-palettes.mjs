@@ -20,6 +20,10 @@ for(const id of ['fresh-ice','night-session','photo-finish','christmas']){
   const block=css.match(new RegExp(`html\\[data-palette=${id}\\]\\{([^}]+)\\}`))[1];
   const values=Object.fromEntries([...block.matchAll(/--palette-([\w-]+):(#\w+)/g)].map(m=>[m[1],m[2]]));
   for(const [fg,bg] of [['ink','bg'],['ink','surface'],['muted','surface'],['muted','soft'],['on-accent','accent'],['link','bg']])assert.ok(contrast(values[fg],values[bg])>=4.5,`${id}: ${fg}/${bg} must meet 4.5:1`);
+  if(id==='christmas'){
+    assert.ok(contrast(values['on-strong'],values.strong)>=4.5);
+    assert.ok(contrast(values.highlight,values.strong)>=4.5);
+  }
 }
 assert.match(js,/bridge\.disabled=id==='ice-trace'/);
 assert.match(js,/localStorage\.setItem\(storageKey,saved\)/);
