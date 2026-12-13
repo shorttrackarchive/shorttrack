@@ -739,7 +739,7 @@ let currentLang = 'ko';
     }
 
 
-    const STATIC_DATA_BUILD_ID = '20261206001419';
+    const STATIC_DATA_BUILD_ID = '20261213073714';
     const API_CACHE_TTL_MS = 6 * 60 * 60 * 1000;
     function buildApiUrl(params){
       const query = new URLSearchParams(params);
